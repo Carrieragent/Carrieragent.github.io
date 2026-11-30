@@ -309,7 +309,7 @@ function openSheet(n){render();$('sh-'+n).classList.add('on')}
 function closeSheet(){document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('on'))}
 function setDate(k){$('date').value=k;wsel=null;lix=null;render()}
 function skinGo(p){skinPart=p;go('skin')}
-function nextDay(){const ks=Object.keys(db.entries).filter(k=>k<K()).sort().reverse();for(const k of ks){const e=db.entries[k];if(e.workout==='done'&&PLAN[e.day])return 'd'+(+e.day[1]%4+1)}return 'd1'}
+function nextDay(){if(new Date(K()+'T12:00').getDay()===1)return 'd1';const ks=Object.keys(db.entries).filter(k=>k<K()).sort().reverse();for(const k of ks){const e=db.entries[k];if(e.workout==='done'&&PLAN[e.day])return 'd'+(+e.day[1]%4+1)}return 'd1'}
 const DECO=`<svg class="deco" viewBox="0 0 340 200" preserveAspectRatio="none" aria-hidden="true"><g fill="#fff" opacity=".35"><path d="M30 40c-6-8-18-2-12 8l12 10 12-10c6-10-6-16-12-8z"/><path d="M300 160c-4-6-13-1-9 6l9 7 9-7c4-7-5-12-9-6z"/><circle cx="60" cy="170" r="4"/><circle cx="280" cy="30" r="3"/><path d="M250 70l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M80 100l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g></svg>`;
 function hero(){const d=E.day;let h;
  if(d==='rest')h=`<div class="emo">${bunny('sleepy',110)}</div><div class="k pill">TODAY</div><div class="t">Rest day</div><button class="btn w" onclick="go('workouts')">PICK WORKOUT</button>`;
