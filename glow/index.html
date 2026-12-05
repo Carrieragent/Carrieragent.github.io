@@ -94,7 +94,7 @@ nav button span{font-size:27px;filter:grayscale(.6);opacity:.6}nav button.on{bac
 .drow2{display:flex;align-items:center;gap:12px;width:100%;border-radius:20px;padding:12px 14px;text-align:left;box-shadow:var(--shadow);background:#fff}
 .drow2 .de{width:46px;height:46px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;flex:none}
 .drow2 .dtx{flex:1;display:flex;flex-direction:column}.drow2 b{font-weight:700;font-size:16px}.drow2 small{font-size:12px;color:var(--mute);font-weight:600}
-.drow2.c-d1{background:var(--pinkT)}.drow2.c-d2{background:var(--mintT)}.drow2.c-d3{background:var(--lilacT)}.drow2.c-d4{background:var(--peachT)}.drow2.rest{background:var(--soft)}
+.drow2.c-d1{background:var(--pinkT)}.drow2.c-d2{background:var(--mintT)}.drow2.c-d3{background:var(--lilacT)}.drow2.c-d4{background:var(--peachT)}.drow2.c-x1{background:#ffe4f4}.drow2.rest{background:var(--soft)}
 .drow2.on{box-shadow:inset 0 0 0 2px var(--rose),var(--shadow)}.drow2 .ck{width:26px;height:26px;font-size:13px}
 /* trigger flags */
 .bad{color:#d93636;font-weight:600;cursor:pointer;white-space:nowrap}.rdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#e53935;margin:0 6px 1px 0;vertical-align:middle}
@@ -115,7 +115,7 @@ body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
 .pill{display:inline-block;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;background:#fff;color:var(--rose);box-shadow:0 2px 8px rgba(232,90,138,.12);letter-spacing:.03em}
 .hero{box-shadow:0 10px 26px rgba(232,90,138,.28);overflow:hidden}.hero .deco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hero .k.pill{background:#ffffff40;color:#fff;box-shadow:none;margin-top:10px}.hero .t{font-weight:700}
-.hero.g-pink{background:linear-gradient(140deg,#ffa3c4,#ee6a98)}.hero.g-mint{background:linear-gradient(140deg,#8be3c3,#3fbf95)}.hero.g-lilac{background:linear-gradient(140deg,#c3b5ff,#9a83f0)}.hero.g-peach{background:linear-gradient(140deg,#ffc29e,#ff8f78)}
+.hero.g-pink{background:linear-gradient(140deg,#ffa3c4,#ee6a98)}.hero.g-mint{background:linear-gradient(140deg,#8be3c3,#3fbf95)}.hero.g-lilac{background:linear-gradient(140deg,#c3b5ff,#9a83f0)}.hero.g-peach{background:linear-gradient(140deg,#ffc29e,#ff8f78)}.hero.g-blush{background:linear-gradient(140deg,#ffb3d4,#e85a8a)}
 .hero .btn.w{color:var(--txt)}
 .rings{gap:10px;margin-top:20px}
 .rg{border-radius:24px;padding:12px 4px 12px;box-shadow:var(--shadow);gap:2px;cursor:pointer;position:relative}
@@ -127,7 +127,7 @@ body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
 .mu{box-shadow:var(--shadow)}.mu:nth-child(1){background:var(--lilacT)}.mu:nth-child(2){background:var(--peachT)}.mu:nth-child(3){background:var(--pinkT)}.mu.on{background:var(--mintT)!important}
 .q{border:0;box-shadow:var(--shadow);border-radius:22px}.q .e{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;margin-bottom:4px}.q.add .e{background:#fff}
 .morerow{display:flex;align-items:center;width:100%;background:#fff;border-radius:20px;padding:15px 18px;margin-top:18px;font-weight:600;font-size:15px;box-shadow:var(--shadow);text-align:left}.morerow span{margin-left:auto;color:var(--rose);font-size:22px}
-.lcard{box-shadow:var(--shadow)}.lcard.c-d1{background:linear-gradient(160deg,#fff,var(--pinkT))}.lcard.c-d2{background:linear-gradient(160deg,#fff,var(--mintT))}.lcard.c-d3{background:linear-gradient(160deg,#fff,var(--lilacT))}.lcard.c-d4{background:linear-gradient(160deg,#fff,var(--peachT))}
+.lcard{box-shadow:var(--shadow)}.lcard.c-d1{background:linear-gradient(160deg,#fff,var(--pinkT))}.lcard.c-d2{background:linear-gradient(160deg,#fff,var(--mintT))}.lcard.c-d3{background:linear-gradient(160deg,#fff,var(--lilacT))}.lcard.c-d4{background:linear-gradient(160deg,#fff,var(--peachT))}.lcard.c-x1{background:linear-gradient(160deg,#fff,#ffe4f4)}
 .lcard .nm{font-weight:700}.reps{box-shadow:0 2px 8px rgba(232,90,138,.12);border-radius:999px}
 .tipbtn{margin-top:16px;background:#fff;border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;color:var(--rose);box-shadow:0 2px 8px rgba(232,90,138,.15)}
 .info{box-shadow:var(--shadow)}
@@ -225,7 +225,8 @@ const API='https://textdb.dev/api/data/ishu-glow-31a9cc5f44944aa6bbe1c322b616dc5
 const PLAN={d1:{t:'Glutes',ex:['Hip thrust','Abductor machine','Kickbacks','Fire hydrants','Glute back extension','Banded lateral walks (warm-up)','Wide-stance leg press','Sumo squat (dumbbell or kettlebell)','Adductor (inner thigh) machine']},
 d2:{t:'Core + Hips',ex:['Dead bug','Plank','Crunch','Abductor machine','Side-lying leg raises','Stomach vacuums']},
 d3:{t:'Back + Arms',ex:['Lat pulldown 3x12','Seated row','Rear delt fly','Tricep pushdown','Light curls','Abductor machine','Push-ups (knees are fine)']},
-d4:{t:'Heavier Glutes',ex:['Hip thrust (heavier)','RDL','Reverse lunges','Step-ups','Abductor machine','Banded lateral walks (warm-up)','Wide-stance leg press','Sumo squat (dumbbell or kettlebell)','Adductor (inner thigh) machine']}};
+d4:{t:'Heavier Glutes',ex:['Hip thrust (heavier)','RDL','Reverse lunges','Step-ups','Abductor machine','Banded lateral walks (warm-up)','Wide-stance leg press','Sumo squat (dumbbell or kettlebell)','Adductor (inner thigh) machine']},
+x1:{t:'Arms + Waist',ex:['Tricep pushdown 3x12','Light curls 3x12','Rear delt fly 2x12','Push-ups (knees) 2x8','Dead bug 2x10','Reverse crunch 2x10','Lying leg raise 2x10','Plank 2x20-30s','Stomach vacuums 3x15-20s']}};
 const TIPS={'Hip thrust':'Upper back on bench, bar/dumbbell on hips. Chin tucked, push through heels, squeeze butt hard at top. Don\'t arch your lower back.',
 'Hip thrust (heavier)':'Same as Day 1, just a bit heavier 🔥 Chin tucked, heels push, big squeeze at top for 1 sec.',
 'Abductor machine':'Sit tall or lean slightly forward. Push knees OUT slowly, pause, come back slowly. Feel the side of your butt.',
@@ -249,7 +250,9 @@ const TIPS={'Hip thrust':'Upper back on bench, bar/dumbbell on hips. Chin tucked
 'Sumo squat (dumbbell or kettlebell)':'Hold a dumbbell or kettlebell, wide stance, toes out. 3 × 10–12. Sit back, knees track over toes, squeeze glutes to stand.',
 'Adductor (inner thigh) machine':'Pads on the inside of your knees. Squeeze in slowly, pause, return slow. 3 × 12–15.',
 'Stomach vacuums':'Breathe out fully, pull your belly button toward your spine, hold while breathing shallow. 3 holds × 20 sec. Trains the deep core that pulls the waist in.',
-'Push-ups (knees are fine)':'3 × 10–12. Knees down is totally fine! Builds the chest muscle under the boobs so they look lifted.'};
+'Push-ups (knees are fine)':'3 × 10–12. Knees down is totally fine! Builds the chest muscle under the boobs so they look lifted.',
+'Reverse crunch':'Lie on back, knees bent, curl hips up toward chest with lower abs, lower slowly, no swinging.',
+'Lying leg raise':'Lie flat, hands under hips, press lower back down, raise legs to 90 degrees, lower slowly, bend knees if hard.'};
 const CORE=[['shake','🥤','Protein shake',25],['bar','🍪','Oreo protein bar',20],['smoothie','🍓','Protein smoothie (scoop + Fairlife)',35]];
 const QUICK=[['🥚 Egg',6],['🧀 Paneer 100g',18],['🍗 Chicken (palm)',25],['🍲 Dal bowl',12],['🫘 Rajma/chole bowl',12],['🫓 Roti',3],['🥛 Fairlife milk cup',13],['🥛 Regular milk cup',8],['🍔 Chicken burger',25],['🧀 Cheese stick',7],['🥔 Protein chips',19],['☕ Starbucks protein drink',20]];
 const SKIN=[['5','😍','Glowing'],['4','🥰','Good'],['3','🙂','Okay'],['2','😐','Meh'],['1','🥺','Not great']];
@@ -301,23 +304,25 @@ const nowPart=()=>new Date().getHours()<15?'am':'pm';let skinPart=nowPart();
 const SHORT={fm1:['🫧','Cleanse'],fm2:['🧴','Azelaic acid'],fm3:['💧','Moisturizer'],fm4:['☀️','Sunscreen'],fn1:['🫧','Panoxyl wash'],fn2:['🤍','Pat dry'],fn3:['⏳','Wait 20 min'],fn4:['🌙','Tretinoin'],fn5:['💧','Moisturizer'],fn6:['🩹','Mighty Patch'],bm1:['👕','Loose clothes'],bn1:['🫧','Panoxyl wash'],bn2:['🤍','Pat dry'],bn3:['💊','Clindamycin'],bn4:['🧴','AmLactin']};
 const QSHORT=['Egg','Paneer','Chicken','Dal','Rajma','Roti','Fairlife','Milk','Burger','Cheese','Chips','Starbucks'];
 const CSHORT={shake:'Shake',bar:'Oreo bar',smoothie:'Smoothie'};
-const EMO={d1:'🍑',d2:'🧘‍♀️',d3:'💪',d4:'🔥'};
+const EMO={d1:'🍑',d2:'🧘‍♀️',d3:'💪',d4:'🔥',x1:'💗'};
 const ALL=[...ROUTINE.flatMap(([,p])=>p.flatMap(([,s])=>s))];const full=id=>(ALL.find(s=>s[0]===id)||[])[1]||'';
-function reps(x){const s=x+' '+(TIPS[x]||'');const m=s.match(/(\d+)\s*(?:holds|rounds)?\s*[×x]\s*(\d+(?:\s*[–-]\s*\d+)?(?:\s*(?:sec|steps))?)/);return m?`${m[1]} × ${m[2].replace(/\s+/g,' ')}`:''}
-const dname=x=>x.replace(/\s*\d+x\d+$/,'').replace(/\s*\((?!heavier)[^)]*\)/g,'');
+function tipFor(x){if(TIPS[x])return TIPS[x];const base=x.replace(/\s*\d+\s*[x×]\s*\d+(?:\s*[–-]\s*\d+)?(?:s(?:ec)?)?$/i,'').trim();if(TIPS[base])return TIPS[base];if(/^Push-ups/i.test(base))return TIPS['Push-ups (knees are fine)']||TIPS['Push-ups']||'';return ''}
+function reps(x){const s=x+' '+(tipFor(x)||'');const m=s.match(/(\d+)\s*(?:holds|rounds)?\s*[×x]\s*(\d+(?:\s*[–-]\s*\d+)?(?:\s*s(?:ec)?|\s*steps)?)/i);return m?`${m[1]} × ${m[2].replace(/\s+/g,' ')}`:''}
+const dname=x=>x.replace(/\s*\d+\s*[x×]\s*\d+(?:\s*[–-]\s*\d+)?(?:s(?:ec)?)?$/i,'').replace(/\s*\((?!heavier)[^)]*\)/g,'');
 function info(html){$('infoBody').innerHTML=html;openSheet('info')}
 function openSheet(n){render();$('sh-'+n).classList.add('on')}
 function closeSheet(){document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('on'))}
 function setDate(k){$('date').value=k;wsel=null;lix=null;render()}
 function skinGo(p){skinPart=p;go('skin')}
-function nextDay(){if(new Date(K()+'T12:00').getDay()===1)return 'd1';const ks=Object.keys(db.entries).filter(k=>k<K()).sort().reverse();for(const k of ks){const e=db.entries[k];if(e.workout==='done'&&PLAN[e.day])return 'd'+(+e.day[1]%4+1)}return 'd1'}
+function dayLabel(id){return id&&id[0]==='x'?'Extra':'Day '+(id&&id[1]||'')}
+function nextDay(){if(new Date(K()+'T12:00').getDay()===1)return 'd1';const core=['d1','d2','d3','d4'];const ks=Object.keys(db.entries).filter(k=>k<K()).sort().reverse();for(const k of ks){const e=db.entries[k];if(e.workout==='done'&&core.includes(e.day))return core[(core.indexOf(e.day)+1)%4]}return 'd1'}
 const DECO=`<svg class="deco" viewBox="0 0 340 200" preserveAspectRatio="none" aria-hidden="true"><g fill="#fff" opacity=".35"><path d="M30 40c-6-8-18-2-12 8l12 10 12-10c6-10-6-16-12-8z"/><path d="M300 160c-4-6-13-1-9 6l9 7 9-7c4-7-5-12-9-6z"/><circle cx="60" cy="170" r="4"/><circle cx="280" cy="30" r="3"/><path d="M250 70l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M80 100l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g></svg>`;
 function hero(){const d=E.day;let h;
  if(d==='rest')h=`<div class="emo">${bunny('sleepy',110)}</div><div class="k pill">TODAY</div><div class="t">Rest day</div><button class="btn w" onclick="go('workouts')">PICK WORKOUT</button>`;
- else if(PLAN[d]&&E.workout==='done')h=`<div class="emo">${bunny('cheer',110)}</div><div class="k pill">DAY ${d[1]} · DONE</div><div class="t">${PLAN[d].t}</div><button class="btn w" onclick="wsel='${d}';lix=null;go('workouts')">VIEW</button>`;
+ else if(PLAN[d]&&E.workout==='done')h=`<div class="emo">${bunny('cheer',110)}</div><div class="k pill">${dayLabel(d).toUpperCase()} · DONE</div><div class="t">${PLAN[d].t}</div><button class="btn w" onclick="wsel='${d}';lix=null;go('workouts')">VIEW</button>`;
  else{const id=PLAN[d]?d:nextDay(),p=PLAN[id],dn=p.ex.filter(x=>E.ex[id+'|'+x]?.done).length;
-  h=`<button class="rest" onclick="pickDay('rest')" aria-label="rest day">😴</button><div class="emo">${EMO[id]}</div><div class="k pill">DAY ${id[1]}${dn?' · '+dn+'/'+p.ex.length:''}</div><div class="t">${p.t}</div><button class="btn w" onclick="lix=null;pickDay('${id}',1)">${dn?'CONTINUE':'START'}</button>`}
- $('hero').innerHTML=DECO+h;$('hero').className='hero '+({d1:'g-pink',d2:'g-mint',d3:'g-lilac',d4:'g-peach'}[PLAN[d]?d:d==='rest'?'':nextDay()]||'g-lilac')}
+  h=`<button class="rest" onclick="pickDay('rest')" aria-label="rest day">😴</button><div class="emo">${EMO[id]}</div><div class="k pill">${dayLabel(id).toUpperCase()}${dn?' · '+dn+'/'+p.ex.length:''}</div><div class="t">${p.t}</div><button class="btn w" onclick="lix=null;pickDay('${id}',1)">${dn?'CONTINUE':'START'}</button>`}
+ $('hero').innerHTML=DECO+h;$('hero').className='hero '+({d1:'g-pink',d2:'g-mint',d3:'g-lilac',d4:'g-peach',x1:'g-blush'}[PLAN[d]?d:d==='rest'?'':nextDay()]||'g-lilac')}
 // ---- food flags: frequency-aware, display only (nothing stored) ----
 const SAFE=/\b(protein|quest|built|misfits|owyn|orgain|fairlife|silk|premier|isopure|clear whey)\b/i;
 const CATS=[
@@ -361,15 +366,15 @@ function addFood(){const n=$('fname').value.trim();if(!n)return;cur();const g=$(
 let wsel=null,lix=null;
 function pickDay(id,goW){cur();E.day=id;if(id==='rest')E.workout='rest';else if(E.workout==='rest')E.workout='';touch();wsel=id==='rest'?wsel:id;lix=null;closeSheet();render();if(goW&&id!=='rest')go('workouts')}
 function chooseDay(id){cur();const doneD=E.workout==='done'&&PLAN[E.day]?E.day:null;
- if(doneD&&id!==doneD){closeSheet();if(id!=='rest'){wsel=id;lix=null;renderWork()}toast('wmsg',`Today is done: Day ${doneD[1]} ✓ (just peeking)`);return}
+ if(doneD&&id!==doneD){closeSheet();if(id!=='rest'){wsel=id;lix=null;renderWork()}toast('wmsg',`Today is done: ${dayLabel(doneD)} ✓ (just peeking)`);return}
  if(id==='rest'){pickDay('rest');return}
- if(E.day==='rest')E.workout='';pickDay(id);toast('wmsg',`Switched to Day ${id[1]} 💪`)}
+ if(E.day==='rest')E.workout='';pickDay(id);toast('wmsg',`Switched to ${dayLabel(id)} 💪`)}
 function renderWork(){const d=wsel||(PLAN[E.day]?E.day:nextDay());wsel=d;const p=PLAN[d],L=p.ex.length,st=x=>E.ex[d+'|'+x]||{};
  const dn=p.ex.filter(x=>st(x).done).length;if(lix==null){lix=p.ex.findIndex(x=>!st(x).done);if(lix<0)lix=L}
- const sug=nextDay(),doneD=E.workout==='done'&&PLAN[E.day]?E.day:null;$('dayPill').innerHTML=`<span class="de">${EMO[d]}</span><span class="dt"><b>Day ${d[1]} · ${p.t}</b>${doneD===d?'<span class="tg ok">done ✓</span>':d===sug?'<span class="tg">⭐ suggested</span>':'<span class="tg pk">your pick</span>'}</span><span class="sw">⇄ Switch</span>`;$('exBar').style.width=(dn/L*100)+'%';
- $('dayNote').innerHTML=doneD?`✓ Done today: Day ${doneD[1]} · ${PLAN[doneD].t}<br><span class="small">Tap a day to peek</span>`:'';
- $('dayGrid').innerHTML=Object.entries(PLAN).map(([id,q])=>`<button class="drow2 c-${id} ${id===d?'on':''}" onclick="chooseDay('${id}')"><span class="de">${EMO[id]}</span><span class="dtx"><b>Day ${id[1]} · ${q.t}</b><small>${q.ex.length} moves ${id===sug?'<span class="tg w">⭐ suggested</span>':''}${id===doneD?'<span class="tg ok w">done ✓</span>':''}</small></span><span class="ck ${id===d?'on':''}">✓</span></button>`).join('')+`<button class="drow2 rest ${E.day==='rest'?'on':''}" onclick="chooseDay('rest')"><span class="de">😴</span><span class="dtx"><b>Rest day</b><small>recover 💕</small></span><span class="ck ${E.day==='rest'?'on':''}">✓</span></button>`;
- $('listT').textContent=`Day ${d[1]} · ${p.t}${d==='d3'?' (no chest)':''}`;
+ const sug=nextDay(),doneD=E.workout==='done'&&PLAN[E.day]?E.day:null;$('dayPill').innerHTML=`<span class="de">${EMO[d]}</span><span class="dt"><b>${dayLabel(d)} · ${p.t}</b>${doneD===d?'<span class="tg ok">done ✓</span>':d===sug?'<span class="tg">⭐ suggested</span>':'<span class="tg pk">your pick</span>'}</span><span class="sw">⇄ Switch</span>`;$('exBar').style.width=(dn/L*100)+'%';
+ $('dayNote').innerHTML=doneD?`✓ Done today: ${dayLabel(doneD)} · ${PLAN[doneD].t}<br><span class="small">Tap a day to peek</span>`:'';
+ $('dayGrid').innerHTML=Object.entries(PLAN).map(([id,q])=>`<button class="drow2 c-${id} ${id===d?'on':''}" onclick="chooseDay('${id}')"><span class="de">${EMO[id]}</span><span class="dtx"><b>${dayLabel(id)} · ${q.t}</b><small>${q.ex.length} moves ${id===sug?'<span class="tg w">⭐ suggested</span>':''}${id===doneD?'<span class="tg ok w">done ✓</span>':''}</small></span><span class="ck ${id===d?'on':''}">✓</span></button>`).join('')+`<button class="drow2 rest ${E.day==='rest'?'on':''}" onclick="chooseDay('rest')"><span class="de">😴</span><span class="dtx"><b>Rest day</b><small>recover 💕</small></span><span class="ck ${E.day==='rest'?'on':''}">✓</span></button>`;
+ $('listT').textContent=`${dayLabel(d)} · ${p.t}${d==='d3'?' (no chest)':''}`;
  $('exList').innerHTML=p.ex.map((x,i)=>`<div class="it" onclick="lix=${i};closeSheet();renderWork()"><span class="ck ${st(x).done?'on':''}" onclick="event.stopPropagation();exSet('${d}',${i},'done',${!st(x).done})">✓</span><span class="nm">${dname(x)}</span><span class="small">${reps(x)}</span></div>`).join('');
  const fin=E.workout==='done'&&E.day===d;
  if(lix>=L){$('lesson').innerHTML=`<div class="lcard c-${d}"><div class="emo">${bunny(fin?'cheer':'happy',120)}</div><div class="nm">${fin?'You did it!':'Last step!'}</div><span class="reps">${dn}/${L} moves</span></div>
@@ -377,7 +382,7 @@ function renderWork(){const d=wsel||(PLAN[E.day]?E.day:nextDay());wsel=d;const p
  const x=p.ex[lix],s=st(x),r=reps(x);
  $('lesson').innerHTML=`<div class="lcard c-${d}">${s.done?'<span class="done">✓ done</span>':''}<button class="info" onclick="exInfo(${lix})">i</button><div class="small" style="font-weight:700;letter-spacing:.08em">${lix+1} / ${L}</div><div class="emo" style="margin-top:10px">${EMO[d]}</div><div class="nm">${dname(x)}</div>${r?`<span class="reps">${r}</span>`:''}${d==='d3'?'<span class="pill" style="margin-top:8px">no chest</span>':''}<button class="tipbtn" onclick="exInfo(${lix})">🌸 Form tips ›</button>${s.w?`<div class="wt">🏋️ ${esc(s.w)}</div>`:''}</div>
  <div class="lnav" style="margin-top:22px"><button class="sm" onclick="lix=Math.max(0,lix-1);renderWork()" ${lix?'':'style="visibility:hidden"'}>‹</button><button class="btn ${s.done?'ghost':''}" onclick="exDone(${lix})">${s.done?'NEXT ›':'DONE ✓'}</button><button class="sm" onclick="lix++;renderWork()" aria-label="skip">›</button></div>`}
-function exInfo(i){const d=wsel,x=PLAN[d].ex[i],s=E.ex[d+'|'+x]||{};info(`<h3>${x}</h3><p>🌸 ${TIPS[x]||''}</p>${reps(x)?`<p><span class="pill">${reps(x)}</span></p>`:''}<p class="small">✨ If it's hard: go lighter or bodyweight. It still counts!</p><input type="text" placeholder="weight × reps" value="${esc(s.w||'')}" onchange="exSet('${d}',${i},'w',this.value)">`)}
+function exInfo(i){const d=wsel,x=PLAN[d].ex[i],s=E.ex[d+'|'+x]||{};info(`<h3>${x}</h3><p>🌸 ${tipFor(x)}</p>${reps(x)?`<p><span class="pill">${reps(x)}</span></p>`:''}<p class="small">✨ If it's hard: go lighter or bodyweight. It still counts!</p><input type="text" placeholder="weight × reps" value="${esc(s.w||'')}" onchange="exSet('${d}',${i},'w',this.value)">`)}
 function exDone(i){const d=wsel,x=PLAN[d].ex[i],was=(E.ex[d+'|'+x]||{}).done;if(!was){exSet(d,i,'done',true);cheerPop()}lix=i+1;renderWork();if(!was&&lix>=PLAN[d].ex.length)party()}
 function exSet(d,i,f,v){cur();const k=d+'|'+PLAN[d].ex[i];E.ex[k]={...(E.ex[k]||{}),[f]:v};touch();if(f==='done')render()}
 async function didIt(){cur();E.day=wsel;E.workout='done';touch();party();cheerPop();render();$('wmsg').textContent='Saving... ⏳';await doSave('wmsg')}
@@ -391,7 +396,7 @@ function setR(id,v){cur();E.routine=E.routine||{};E.routine[id]=v;touch();render
 function week(){$('week').innerHTML=weekDays().map((x,i)=>{const k=iso(x),e=db.entries[k];const h=!e?'🤍':e.workout==='done'&&n3(e)===3?'💖':e.workout==='done'?'💪':e.day==='rest'?'😴':good(e)?'💗':'🤍';return `<div class="wd ${k===K()?'t':''}" onclick="setDate('${k}')">${'MTWTFSS'[i]}<b>${h}</b>${x.getDate()}</div>`}).join('')}
 function progress(){const ds=weekDays().map(x=>db.entries[iso(x)]).filter(Boolean);const wo=ds.filter(e=>e.workout==='done').length,p3=ds.filter(e=>n3(e)===3).length,avg=ds.length?Math.round(ds.reduce((s,e)=>s+ptotal(e),0)/ds.length):0,w=ds.reduce((s,e)=>s+(+e.water||0),0);
  $('stats').innerHTML=`<div class="st"><b>${wo}/4</b>💪 gym</div><div class="st"><b>${p3}</b>🍗 3/3 days</div><div class="st"><b>${avg}g</b>avg protein</div><div class="st"><b>${w}</b>🥤 Yetis</div>`;
- $('hist').innerHTML=Object.keys(db.entries).sort().reverse().slice(0,21).map(k=>{const e=db.entries[k];return `<div class="hist" onclick="setDate('${k}');go('home')"><span>${k.slice(5)}</span><span>${e.workout==='done'?'💪 '+(PLAN[e.day]?.t||''):e.day==='rest'?'😴':'—'}</span><span>🍗${ptotal(e)}g</span><span>🥤${+e.water||0}</span><span>${(SKIN.find(s=>s[0]===e.skin)||[])[1]||''}${e.mood||''}</span></div>`}).join('')||`<div class="empty">${bunny('sleepy',64)}No days yet</div>`}
+ $('hist').innerHTML=Object.keys(db.entries).sort().reverse().slice(0,21).map(k=>{const e=db.entries[k];return `<div class="hist" onclick="setDate('${k}');go('home')"><span>${k.slice(5)}</span><span>${e.workout==='done'?'💪 '+(e.day&&e.day[0]==='x'?'Extra · ':'')+(PLAN[e.day]?.t||''):e.day==='rest'?'😴':'—'}</span><span>🍗${ptotal(e)}g</span><span>🥤${+e.water||0}</span><span>${(SKIN.find(s=>s[0]===e.skin)||[])[1]||''}${e.mood||''}</span></div>`}).join('')||`<div class="empty">${bunny('sleepy',64)}No days yet</div>`}
 let bline='';function bellaLine(){const c=$('cheer');if(c)c.textContent=CHEERS[new Date().getDate()%CHEERS.length];const b=[...db.messages].reverse().find(m=>m.from==='bella');bline=b?b.text:CHEERS[new Date().getDate()%CHEERS.length]}
 let curT='home';
 function topBtns(){const B={home:`<button class="ib" onclick="openSheet('feel')" aria-label="skin and mood">${E.mood||'💖'}</button>`,food:`<button class="ib" onclick="openSheet('log')" aria-label="food log">📋</button>`,progress:`<button class="ib" onclick="openSheet('cal')" aria-label="pick date">📅</button>`};$('tbtn').innerHTML=`<span style="display:flex;gap:8px">${B[curT]||''}</span>`}
