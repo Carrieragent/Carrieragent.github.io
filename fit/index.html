@@ -1,0 +1,1390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Glow Fit is a simple gym and food plan that stays on your phone.">
+<meta name="theme-color" content="#ffe4ec">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Glow Fit">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<title>Glow Fit</title>
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<style>
+:root {
+  --rose: #e85a8a;
+  --deep: #c2185b;
+  --blush: #ffe4ec;
+  --soft: #fff4f8;
+  --ink: #5a2338;
+  --mute: #9a7082;
+  --line: #f3d0dc;
+  --green: #2f9e6b;
+  --bg: #fff7fa;
+  --shadow: 0 8px 22px rgba(194, 24, 91, .08);
+  color-scheme: light;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { background: #ffe4ec; }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  color: var(--ink);
+  font-family: ui-rounded, "SF Pro Rounded", Inter, "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+  background:
+    radial-gradient(900px 420px at 0% -10%, #ffd6e6 0%, transparent 58%),
+    radial-gradient(680px 360px at 110% 0%, #ffe9f2 0%, transparent 50%),
+    var(--bg);
+  touch-action: manipulation;
+}
+button, input, select { font: inherit; color: inherit; }
+button { border: 0; background: none; padding: 0; cursor: pointer; }
+.wrap { max-width: 480px; margin: 0 auto; padding: calc(8px + env(safe-area-inset-top)) 16px calc(112px + env(safe-area-inset-bottom)); }
+body.is-setup .wrap { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+.brand { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--rose); }
+h1 { margin: 1px 0 0; font-size: 26px; line-height: 1.15; color: var(--deep); }
+.sub { margin: 4px 0 0; color: var(--mute); font-weight: 650; }
+h2 { margin: 0; font-size: 20px; }
+h3 { margin: 6px 0 8px; font-size: 22px; color: var(--deep); }
+h4 { margin: 16px 0 8px; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--mute); }
+.field { display: block; margin: 10px 0 4px; font-weight: 800; color: var(--deep); }
+input, select {
+  width: 100%;
+  border: 2px solid var(--line);
+  background: #fff;
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 16px;
+  outline: none;
+}
+input:focus, select:focus, button:focus-visible { outline: 3px solid #f3a8c2; outline-offset: 2px; }
+input[type="checkbox"] { width: 22px; height: 22px; padding: 0; accent-color: var(--rose); flex: none; }
+.hint { color: var(--mute); font-size: 13px; font-weight: 650; margin: 6px 0 0; }
+.err { color: var(--deep); font-weight: 800; min-height: 1.2em; margin: 8px 0; }
+.picks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pick, .choice, .daypick {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  border: 2px solid transparent;
+  text-align: left;
+}
+.pick { display: flex; gap: 8px; align-items: center; padding: 8px 10px; }
+.pick .emo { font-size: 22px; }
+.pick b, .choice b { display: block; }
+.pick small, .choice small { display: block; color: var(--mute); font-weight: 700; font-size: 12px; }
+.pick.on, .daypick.on, .choice.on { border-color: var(--rose); background: var(--blush); }
+.pick.wide { grid-column: 1 / -1; }
+.days { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.daypick { text-align: center; padding: 8px 0 6px; font-weight: 800; font-size: 20px; color: var(--deep); }
+.daypick span { display: block; font-size: 11px; color: var(--mute); font-weight: 800; }
+.foodpicks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.foodpicks .pick { display: block; text-align: center; padding: 10px 6px; }
+.foodpicks .emo { font-size: 26px; }
+.split2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.btn {
+  display: flex; align-items: center; justify-content: center; width: 100%;
+  margin-top: 10px; border-radius: 16px; padding: 14px 16px;
+  background: var(--rose); color: #fff; font-weight: 800;
+  box-shadow: 0 5px 0 #c2185b;
+}
+.btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #c2185b; }
+.btn.ghost { background: #fff; color: var(--deep); box-shadow: 0 5px 0 var(--line); }
+.btn.soft { background: var(--blush); color: var(--deep); box-shadow: none; }
+.btn.danger { background: #fff; color: #a3204b; box-shadow: 0 5px 0 #f3c3d2; }
+.hero {
+  background: linear-gradient(145deg, #ffb7d0, #e85a8a 58%, #d43d78);
+  color: #fff; border-radius: 28px; padding: 18px 16px 14px;
+  box-shadow: 0 12px 28px rgba(232, 90, 138, .28);
+}
+.hero .kicker, .kicker { font-size: 13px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; opacity: .9; }
+.hero h2 { font-size: 30px; margin: 2px 0; }
+.hero .btn { background: #fff; color: var(--deep); box-shadow: none; }
+.bar { height: 10px; border-radius: 99px; overflow: hidden; background: rgba(255,255,255,.35); margin-top: 10px; }
+.bar i { display: block; height: 100%; width: 0; background: #fff; border-radius: 99px; }
+.card, .stat, .ex, .logrow, .check, .chip, .hist, .banner {
+  background: #fff; border-radius: 20px; box-shadow: var(--shadow);
+}
+.card { padding: 14px; margin-top: 12px; }
+.card .bar, .stat .bar { background: var(--blush); }
+.card .bar i, .stat .bar i { background: linear-gradient(90deg, #ff9cbe, #e85a8a); }
+.bar.met i { background: var(--green); }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.stat { padding: 12px; text-align: left; }
+.stat span, .big small { color: var(--mute); font-weight: 800; font-size: 13px; }
+.stat strong, .big { display: block; font-size: 28px; color: var(--deep); line-height: 1.1; }
+.step { display: flex; gap: 8px; margin-top: 8px; }
+.step button, .iconbtn {
+  width: 44px; height: 44px; border-radius: 50%; background: var(--blush);
+  color: var(--deep); font-size: 24px; font-weight: 800;
+}
+.quick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.quick button {
+  background: #fff; border-radius: 16px; padding: 12px 4px; font-weight: 800;
+  font-size: 13px; color: var(--deep); box-shadow: var(--shadow);
+}
+.pill {
+  display: inline-block; margin-top: 12px; background: #fff; color: var(--rose);
+  border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 800;
+  box-shadow: var(--shadow);
+}
+.daterow { display: flex; align-items: center; gap: 8px; }
+.daterow .mid { flex: 1; text-align: center; }
+.daterow .mid b { display: block; font-size: 16px; }
+.daterow .mid span, .iconbtn.ghosty { color: var(--mute); }
+.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 10px; }
+.dbtn {
+  border-radius: 14px; padding: 6px 0; background: #fff; box-shadow: var(--shadow);
+  color: var(--mute); font-weight: 800; font-size: 11px;
+}
+.dbtn b { display: block; font-size: 15px; color: var(--ink); }
+.dbtn small { display: block; min-height: 14px; font-size: 10px; }
+.dbtn.on { background: var(--blush); box-shadow: inset 0 0 0 2px var(--rose); color: var(--deep); }
+.dbtn.today b { text-decoration: underline; text-underline-offset: 3px; }
+.dbtn.done small { color: var(--green); }
+.caption { margin: 8px 2px 0; font-size: 13px; font-weight: 750; color: var(--mute); }
+.sectionhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 18px 2px 8px; }
+.textbtn { color: var(--rose); font-weight: 800; font-size: 14px; }
+.ex { display: flex; gap: 10px; padding: 12px; margin-top: 10px; }
+.tick {
+  width: 44px; height: 44px; border-radius: 50%; flex: none;
+  border: 2px solid var(--line); background: #fff; color: transparent; font-weight: 800;
+}
+.tick[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+.exbody { flex: 1; min-width: 0; }
+.exbody strong { display: block; }
+.meta { color: var(--mute); font-size: 13px; font-weight: 800; }
+.cue { margin: 4px 0 0; color: var(--mute); font-size: 13px; }
+.loads { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.loads span { display: block; font-size: 12px; font-weight: 800; color: var(--mute); margin-bottom: 4px; }
+.loads input { padding: 10px 12px; }
+.extools { display: flex; gap: 8px; margin-top: 8px; }
+.extools button, .linkish {
+  background: var(--soft); color: var(--deep); font-weight: 800; font-size: 13px;
+  border-radius: 999px; padding: 7px 12px;
+}
+.restcard { text-align: center; padding: 8px 8px 4px; }
+.restcard .emo { font-size: 40px; margin: 0; }
+.banner { padding: 12px 14px; margin-top: 12px; background: #fff4e8; color: #8a4b2a; font-weight: 750; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { padding: 10px 12px; font-weight: 800; text-align: left; }
+.chip small { display: block; color: var(--rose); }
+.logrow, .check, .hist { display: flex; align-items: center; gap: 8px; padding: 10px 12px; margin-top: 8px; width: 100%; text-align: left; }
+.logrow .grow, .check label { flex: 1; min-width: 0; }
+.logrow b, .logrow .meta { display: block; }
+.logrow .meta { margin-top: 2px; }
+.check label { display: flex; gap: 10px; align-items: center; font-weight: 750; }
+.check.done span { color: var(--mute); text-decoration: line-through; }
+.x { width: 36px; height: 36px; border-radius: 50%; background: var(--soft); color: var(--mute); font-weight: 800; }
+.badge { display: inline-block; background: var(--blush); color: var(--deep); border-radius: 999px; padding: 1px 8px; font-size: 11px; font-weight: 800; }
+.empty { color: var(--mute); font-weight: 750; background: #fff; border-radius: 16px; padding: 14px; }
+.inline { display: flex; gap: 8px; margin-top: 8px; }
+.inline input { flex: 1; }
+.inline .btn { width: auto; margin: 0; padding: 12px 14px; box-shadow: none; }
+.seg { display: flex; background: var(--soft); border-radius: 14px; padding: 4px; gap: 4px; margin: 8px 0; }
+.seg button { flex: 1; border-radius: 12px; padding: 10px; font-weight: 800; color: var(--mute); }
+.seg button.on { background: #fff; color: var(--deep); }
+.checkline { display: flex; gap: 8px; align-items: center; font-weight: 750; margin: 10px 0; }
+.choice { display: block; width: 100%; padding: 12px 14px; margin-top: 8px; }
+.meal-row { display: grid; grid-template-columns: 1fr 72px auto; gap: 6px; align-items: center; margin-top: 8px; }
+.grab { width: 44px; height: 5px; border-radius: 5px; background: var(--line); margin: 4px auto 12px; }
+nav {
+  position: fixed; z-index: 10; left: 50%; bottom: 0; transform: translateX(-50%);
+  width: min(480px, 100%); display: flex; gap: 4px;
+  padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+  background: rgba(255,247,250,.94); backdrop-filter: blur(12px);
+  box-shadow: 0 -8px 24px rgba(194, 24, 91, .08); border-radius: 20px 20px 0 0;
+}
+nav[hidden] { display: none !important; }
+nav button { flex: 1; border-radius: 14px; padding: 6px 0 4px; font-size: 11px; font-weight: 800; color: var(--mute); }
+nav button span { display: block; font-size: 18px; }
+nav button.on { background: #fff; color: var(--deep); box-shadow: var(--shadow); }
+.sheet { position: fixed; inset: 0; z-index: 30; display: flex; align-items: flex-end; justify-content: center; }
+.sheet[hidden] { display: none !important; }
+.sheet-back { position: absolute; inset: 0; background: rgba(90, 35, 56, .45); }
+.sheet-card {
+  position: relative; z-index: 1; width: min(480px, 100%);
+  max-height: min(88dvh, 760px); overflow: auto; background: linear-gradient(180deg, #fff7fa, #fff 90px);
+  border-radius: 28px 28px 0 0; padding: 8px 16px calc(18px + env(safe-area-inset-bottom));
+}
+body.sheet-open { overflow: hidden; }
+.toast {
+  position: fixed; z-index: 40; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(8px); background: var(--ink); color: #fff;
+  border-radius: 999px; padding: 12px 16px; font-weight: 750; opacity: 0; pointer-events: none;
+  transition: .2s ease; max-width: calc(100% - 32px); text-align: center;
+}
+.toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+.noscript { padding: 24px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="brand">Glow Fit</p>
+  <h1 id="hello">Glow Fit</h1>
+  <p class="sub" id="subhead"></p>
+  <main id="main"></main>
+</div>
+<nav id="nav" hidden>
+  <button type="button" data-act="go" data-screen="today"><span aria-hidden="true">☀️</span>Today</button>
+  <button type="button" data-act="go" data-screen="gym"><span aria-hidden="true">🏋️</span>Gym</button>
+  <button type="button" data-act="go" data-screen="food"><span aria-hidden="true">🍓</span>Food</button>
+  <button type="button" data-act="go" data-screen="settings"><span aria-hidden="true">⚙️</span>Settings</button>
+</nav>
+<div class="sheet" id="sheet" hidden>
+  <button type="button" class="sheet-back" data-act="close-sheet" aria-label="Close"></button>
+  <div class="sheet-card" id="sheetCard" role="dialog" aria-modal="true"></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input id="importFile" type="file" accept="application/json,.json" hidden>
+<noscript><p class="noscript">Glow Fit needs JavaScript. Your plan still stays on this phone only.</p></noscript>
+<script>
+const STORE_KEY = 'fitapp_state';
+const GOAL_LABEL = { tone: 'Tone up', glutes: 'Build glutes & legs', muscle: 'Gain muscle', fat: 'Lose fat', general: 'General fitness' };
+const FOOD_LABEL = { vegetarian: 'Vegetarian', meat: 'Eats meat', eggs: 'Eggs OK' };
+const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const WEEKSHORT = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+const SLOTS = { 2: [0, 3], 3: [0, 2, 4], 4: [0, 1, 3, 4], 5: [0, 1, 2, 3, 4] };
+const PATTERN_LABEL = { squat: 'Squat', hinge: 'Hinge', glute: 'Glutes', push: 'Push', pull: 'Pull', arms: 'Arms', core: 'Core', legs: 'Calves' };
+const DAY_META = {
+  fullA: { title: 'Full body A', focus: 'Squat, push, and pull' },
+  fullB: { title: 'Full body B', focus: 'Hinge, shoulders, and core' },
+  fullC: { title: 'Full body C', focus: 'Legs and upper accessories' },
+  lower: { title: 'Lower body', focus: 'Squat and lunge' },
+  upper: { title: 'Upper body', focus: 'Push and pull' },
+  upperB: { title: 'Upper body B', focus: 'A second upper day' },
+  glute: { title: 'Glutes', focus: 'Hips and hamstrings' },
+  legs: { title: 'Legs', focus: 'Quads, hamstrings, and glutes' },
+  push: { title: 'Push', focus: 'Chest, shoulders, and triceps' },
+  pull: { title: 'Pull', focus: 'Back and biceps' }
+};
+const MOVES = {
+  'goblet-squat': ['Goblet squat', 3, '10', 'squat', 'Chest up, sit between your heels'],
+  'leg-press': ['Leg press', 3, '10', 'squat', 'Press through your whole foot'],
+  'bw-squat': ['Bodyweight squat', 3, '12', 'squat', 'An easy swap when the rack is busy'],
+  'front-squat': ['Dumbbell front squat', 3, '8', 'squat', 'Keep your elbows up'],
+  'db-rdl': ['Dumbbell Romanian deadlift', 3, '10', 'hinge', 'Soft knees, hips back, flat back'],
+  'hip-thrust': ['Hip thrust', 3, '12', 'hinge', 'Pause and squeeze at the top'],
+  'kb-swing': ['Kettlebell swing', 3, '15', 'hinge', 'Snap your hips, arms stay relaxed'],
+  'back-ext': ['Back extension', 3, '12', 'hinge', 'Lower slowly'],
+  'leg-curl': ['Lying leg curl', 3, '12', 'hinge', 'Keep your hips down'],
+  'glute-bridge': ['Glute bridge', 3, '12', 'glute', 'Ribs down, squeeze at the top'],
+  'walking-lunge': ['Walking lunge', 3, '10 each leg', 'glute', 'Stay tall as you step'],
+  'cable-kickback': ['Cable kickback', 3, '12 each', 'glute', 'Small range, hard squeeze'],
+  'step-up': ['Step-up', 3, '8 each leg', 'glute', 'Drive through the front heel'],
+  'frog-pump': ['Frog pump', 3, '15', 'glute', 'Soles of your feet together'],
+  'db-bench': ['Dumbbell bench press', 3, '8–12', 'push', 'Wrists stacked over elbows'],
+  'push-up': ['Push-up', 3, '8–12', 'push', 'Knees down still counts'],
+  'db-press': ['Dumbbell shoulder press', 3, '8–10', 'push', 'Ribs in, don’t shrug'],
+  'incline-press': ['Incline dumbbell press', 3, '10', 'push', 'Set the bench around 30 degrees'],
+  'lat-pulldown': ['Lat pulldown', 3, '10', 'pull', 'Pull toward your collarbone'],
+  'seated-row': ['Seated cable row', 3, '10', 'pull', 'Squeeze your shoulder blades'],
+  'db-row': ['One-arm dumbbell row', 3, '10 each', 'pull', 'Keep your back flat'],
+  'face-pull': ['Face pull', 2, '15', 'pull', 'Bring your hands toward your ears'],
+  'db-curl': ['Dumbbell curl', 2, '12', 'arms', 'Elbows stay by your sides'],
+  'pushdown': ['Triceps pushdown', 2, '12', 'arms', 'Pin your elbows in place'],
+  'lateral-raise': ['Lateral raise', 2, '12', 'arms', 'Stop around shoulder height'],
+  'plank': ['Plank', 3, '30 sec', 'core', 'Squeeze your glutes and don’t sag'],
+  'dead-bug': ['Dead bug', 3, '8 each side', 'core', 'Keep your low back down'],
+  'side-plank': ['Side plank', 2, '20 sec each', 'core', 'Hips stay high'],
+  'bird-dog': ['Bird dog', 3, '8 each side', 'core', 'Reach long and move slowly'],
+  'calf-raise': ['Standing calf raise', 3, '12', 'legs', 'Pause at the top']
+};
+const TEMPLATES = {
+  fullA: ['goblet-squat', 'db-rdl', 'db-bench', 'lat-pulldown', 'glute-bridge', 'plank'],
+  fullB: ['hip-thrust', 'walking-lunge', 'db-press', 'db-row', 'lateral-raise', 'dead-bug'],
+  fullC: ['leg-press', 'step-up', 'incline-press', 'seated-row', 'db-curl', 'side-plank'],
+  lower: ['goblet-squat', 'db-rdl', 'walking-lunge', 'leg-curl', 'calf-raise', 'dead-bug'],
+  upper: ['db-bench', 'lat-pulldown', 'db-press', 'seated-row', 'lateral-raise', 'pushdown'],
+  upperB: ['incline-press', 'db-row', 'push-up', 'face-pull', 'db-curl', 'plank'],
+  glute: ['hip-thrust', 'cable-kickback', 'step-up', 'frog-pump', 'db-rdl', 'side-plank'],
+  legs: ['goblet-squat', 'leg-press', 'db-rdl', 'walking-lunge', 'hip-thrust', 'calf-raise'],
+  push: ['db-bench', 'db-press', 'incline-press', 'lateral-raise', 'pushdown', 'plank'],
+  pull: ['lat-pulldown', 'seated-row', 'db-row', 'face-pull', 'db-curl', 'dead-bug']
+};
+const MEAL_IDEAS = {
+  vegetarian: [['Greek yogurt bowl', 20], ['Tofu stir-fry', 25], ['Lentil bowl', 18], ['Cottage cheese and fruit', 24], ['Chickpea salad', 14], ['Protein smoothie', 25]],
+  eggs: [['Veggie omelette', 20], ['Eggs on toast', 18], ['Greek yogurt bowl', 20], ['Cottage cheese and fruit', 24], ['Tofu stir-fry', 22], ['Lentil bowl', 18]],
+  meat: [['Chicken and rice', 40], ['Turkey sandwich', 28], ['Eggs on toast', 18], ['Greek yogurt bowl', 20], ['Salmon and potatoes', 34], ['Cottage cheese and fruit', 24]]
+};
+const GROCERY_IDEAS = {
+  vegetarian: ['Greek yogurt', 'Cottage cheese', 'Tofu or tempeh', 'Lentils', 'Chickpeas', 'Oats', 'Spinach', 'Frozen berries'],
+  eggs: ['Eggs', 'Greek yogurt', 'Cottage cheese', 'Tofu', 'Lentils', 'Oats', 'Fruit', 'Spinach'],
+  meat: ['Chicken breast', 'Turkey or fish', 'Eggs', 'Greek yogurt', 'Rice', 'Potatoes', 'Frozen vegetables', 'Fruit']
+};
+const PREP = ['Shop proteins for the week', 'Wash and chop vegetables', 'Cook a batch of rice or potatoes', 'Prep two easy lunches'];
+
+let state = null;
+let pendingImport = null;
+const draft = { goal: '', days: 0, food: '', proteinEdited: false };
+const ui = { screen: 'today', weekStart: '', selected: '', foodDate: '' };
+let toastTimer = 0;
+
+function move(id) {
+  const row = MOVES[id];
+  return { id, name: row[0], sets: row[1], reps: row[2], pattern: row[3], cue: row[4] };
+}
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function uid(prefix) { return prefix + '_' + Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-3); }
+function iso(d) {
+  const x = new Date(d);
+  return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
+}
+function parseISO(s) {
+  const [y, m, d] = s.split('-').map(Number);
+  return new Date(y, m - 1, d, 12, 0, 0, 0);
+}
+function addDays(d, n) { const x = new Date(d); x.setDate(x.getDate() + n); return x; }
+function addIso(s, n) { return iso(addDays(parseISO(s), n)); }
+function mondayOf(d) {
+  const x = parseISO(iso(d));
+  const js = x.getDay();
+  x.setDate(x.getDate() + (js === 0 ? -6 : 1 - js));
+  return x;
+}
+function wd(s) { const js = parseISO(s).getDay(); return js === 0 ? 6 : js - 1; }
+function todayIso() { return iso(new Date()); }
+function thisMonday() { return iso(mondayOf(new Date())); }
+function monthDay(s) { return parseISO(s).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); }
+function fullDate(s) { return parseISO(s).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }); }
+function shortDate(s) { return parseISO(s).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); }
+function dayTitle(s) {
+  const t = todayIso();
+  if (s === t) return 'Today';
+  if (s === addIso(t, -1)) return 'Yesterday';
+  if (s === addIso(t, 1)) return 'Tomorrow';
+  return WEEKDAYS[wd(s)];
+}
+function suggestedProtein(weightLb) {
+  if (weightLb && weightLb > 0) return Math.round(weightLb * 0.7);
+  return 60;
+}
+function parseWeight(raw) {
+  const t = String(raw ?? '').trim();
+  if (!t) return null;
+  const n = Number(t);
+  if (!Number.isFinite(n) || n <= 0) return null;
+  return Math.round(n * 10) / 10;
+}
+function clampInt(v, min, max, fallback) {
+  const n = Math.round(Number(v));
+  if (!Number.isFinite(n)) return fallback;
+  return Math.min(max, Math.max(min, n));
+}
+function tune(src, goal) {
+  const e = { ...src };
+  if (/sec|step/.test(e.reps)) return e;
+  if (goal === 'muscle' && !/each/.test(e.reps)) e.reps = '8–12';
+  else if ((goal === 'tone' || goal === 'fat') && !/each/.test(e.reps)) e.reps = '12–15';
+  else if (goal === 'glutes' && (e.pattern === 'glute' || e.pattern === 'hinge') && !/each/.test(e.reps)) e.reps = '10–15';
+  return e;
+}
+function exerciseFromMove(moveId, goal, id) {
+  const tuned = tune(move(moveId), goal);
+  return { id: id || uid('ex'), name: tuned.name, sets: tuned.sets, reps: tuned.reps, cue: tuned.cue, pattern: tuned.pattern };
+}
+function splitKeys(goal, days) {
+  if (days === 2) return ['fullA', 'fullB'];
+  if (days === 3 && goal === 'glutes') return ['lower', 'upper', 'glute'];
+  if (days === 3 && goal === 'muscle') return ['push', 'pull', 'legs'];
+  if (days === 3) return ['fullA', 'fullB', 'fullC'];
+  if (days === 4 && goal === 'glutes') return ['lower', 'upper', 'glute', 'upperB'];
+  if (days === 4) return ['upper', 'lower', 'upperB', 'legs'];
+  if (days === 5 && goal === 'glutes') return ['lower', 'upper', 'glute', 'upperB', 'legs'];
+  if (days === 5 && goal === 'muscle') return ['push', 'pull', 'legs', 'upper', 'glute'];
+  return ['fullA', 'lower', 'upper', 'fullB', 'glute'];
+}
+function paceNote(goal, key) {
+  if (goal === 'muscle') return 'Rest about 90 seconds. When the last reps feel easy, add a little weight next time.';
+  if (goal === 'glutes' && (key === 'glute' || key === 'lower' || key === 'legs')) return 'Rest about a minute. Pause and squeeze on the glute moves.';
+  if (goal === 'fat' || goal === 'tone' || goal === 'glutes') return 'Rest about a minute. Smooth reps, and leave one or two in the tank.';
+  return 'Rest about a minute between sets. Clean form beats rushing.';
+}
+function buildPlan(profile) {
+  const keys = splitKeys(profile.goal, profile.days);
+  const slots = SLOTS[profile.days];
+  const days = [];
+  for (let i = 0; i < 7; i++) {
+    const slot = slots.indexOf(i);
+    if (slot === -1) {
+      days.push({ weekday: i, rest: true, title: 'Rest', focus: 'Recover', note: 'Walk, stretch, or take it easy. You can still add a workout here.', exercises: [] });
+    } else {
+      const key = keys[slot];
+      days.push({
+        weekday: i, rest: false, title: DAY_META[key].title, focus: DAY_META[key].focus, note: paceNote(profile.goal, key),
+        exercises: TEMPLATES[key].map(id => exerciseFromMove(id, profile.goal))
+      });
+    }
+  }
+  return { goal: profile.goal, daysCount: profile.days, builtAt: new Date().toISOString(), days };
+}
+function checkLibrary() {
+  Object.values(TEMPLATES).forEach(ids => ids.forEach(id => { if (!MOVES[id]) throw new Error(id); }));
+  Object.keys(GOAL_LABEL).forEach(goal => {
+    [2, 3, 4, 5].forEach(days => {
+      const plan = buildPlan({ goal, days });
+      if (plan.days.length !== 7 || plan.days.filter(d => !d.rest).length !== days) throw new Error(goal + days);
+    });
+  });
+}
+function starterMeals(style) {
+  return (MEAL_IDEAS[style] || MEAL_IDEAS.vegetarian).map(([name, protein]) => ({ id: uid('meal'), name, protein }));
+}
+function starterGrocery(style) {
+  const items = PREP.concat(GROCERY_IDEAS[style] || GROCERY_IDEAS.vegetarian);
+  return items.map(text => ({ id: uid('groc'), text, done: false }));
+}
+function blank() {
+  return { app: 'glow-fit', version: 1, profile: null, plan: null, sessions: {}, completions: {}, food: {}, water: {}, meals: [], grocery: [] };
+}
+function isObj(v) { return !!v && typeof v === 'object' && !Array.isArray(v); }
+function normalizeProfile(p) {
+  if (!p || typeof p !== 'object') return null;
+  const goal = GOAL_LABEL[p.goal] ? p.goal : null;
+  const days = [2, 3, 4, 5].includes(Number(p.days)) ? Number(p.days) : null;
+  const foodStyle = FOOD_LABEL[p.foodStyle] ? p.foodStyle : null;
+  const name = String(p.name || '').trim().slice(0, 40);
+  if (!goal || !days || !foodStyle || !name) return null;
+  const weight = p.weightLb == null || p.weightLb === '' ? null : Number(p.weightLb);
+  const weightLb = Number.isFinite(weight) && weight > 0 ? Math.round(weight * 10) / 10 : null;
+  return {
+    name, goal, days, foodStyle, weightLb,
+    proteinGoal: clampInt(p.proteinGoal, 20, 300, suggestedProtein(weightLb)),
+    waterGoal: clampInt(p.waterGoal, 1, 30, 8)
+  };
+}
+function normalizeEx(e) {
+  if (!e || !e.name) return null;
+  return {
+    id: String(e.id || uid('ex')),
+    name: String(e.name).slice(0, 80),
+    sets: clampInt(e.sets, 1, 10, 3),
+    reps: String(e.reps || '10').slice(0, 24),
+    cue: String(e.cue || '').slice(0, 140),
+    pattern: String(e.pattern || 'custom').slice(0, 20)
+  };
+}
+function normalizePlan(plan) {
+  if (!plan || !Array.isArray(plan.days) || plan.days.length !== 7) return null;
+  return {
+    goal: GOAL_LABEL[plan.goal] ? plan.goal : '',
+    daysCount: clampInt(plan.daysCount, 2, 5, plan.days.filter(d => !d.rest).length),
+    builtAt: String(plan.builtAt || ''),
+    days: plan.days.map((d, i) => ({
+      weekday: i,
+      rest: !!d.rest,
+      title: String(d.title || (d.rest ? 'Rest' : 'Workout')).slice(0, 40),
+      focus: String(d.focus || '').slice(0, 80),
+      note: String(d.note || '').slice(0, 200),
+      exercises: d.rest ? [] : (Array.isArray(d.exercises) ? d.exercises.map(normalizeEx).filter(Boolean) : [])
+    }))
+  };
+}
+function normalize(data) {
+  if (!data || data.app !== 'glow-fit' || data.version !== 1) return blank();
+  const s = blank();
+  s.profile = normalizeProfile(data.profile);
+  if (!s.profile) return blank();
+  s.plan = normalizePlan(data.plan) || buildPlan(s.profile);
+  s.sessions = isObj(data.sessions) ? data.sessions : {};
+  s.completions = isObj(data.completions) ? data.completions : {};
+  s.food = isObj(data.food) ? data.food : {};
+  s.water = isObj(data.water) ? data.water : {};
+  s.meals = Array.isArray(data.meals) ? data.meals.filter(m => m && m.name).map(m => ({ id: String(m.id || uid('meal')), name: String(m.name).slice(0, 60), protein: clampInt(m.protein, 0, 200, 0) })) : [];
+  s.grocery = Array.isArray(data.grocery) ? data.grocery.filter(g => g && g.text).map(g => ({ id: String(g.id || uid('groc')), text: String(g.text).slice(0, 80), done: !!g.done })) : [];
+  return s;
+}
+function load() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return blank();
+    return normalize(JSON.parse(raw));
+  } catch (e) { return blank(); }
+}
+function save() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); return true; }
+  catch (e) { toast('Could not save on this phone'); return false; }
+}
+function clearStore() {
+  const drop = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith('fitapp_')) drop.push(k);
+  }
+  drop.forEach(k => localStorage.removeItem(k));
+}
+function readItems(date) {
+  const sess = state.sessions[date];
+  if (!isObj(sess) || !isObj(sess.items)) return {};
+  return sess.items;
+}
+function ensureItem(date, id) {
+  if (!isObj(state.sessions[date])) state.sessions[date] = { items: {} };
+  if (!isObj(state.sessions[date].items)) state.sessions[date].items = {};
+  const items = state.sessions[date].items;
+  if (!isObj(items[id])) items[id] = { done: false, weight: '', reps: '' };
+  items[id].done = !!items[id].done;
+  items[id].weight = String(items[id].weight ?? '');
+  items[id].reps = String(items[id].reps ?? '');
+  return items[id];
+}
+function waterFor(date) {
+  const n = Number(state.water[date] || 0);
+  return Number.isFinite(n) ? n : 0;
+}
+function foodRows(date) { return Array.isArray(state.food[date]) ? state.food[date] : []; }
+function proteinTotal(date) { return foodRows(date).reduce((sum, row) => sum + (Number(row.protein) || 0), 0); }
+function dayPlan(date) { return state.plan.days[wd(date)]; }
+function dayProgress(date) {
+  const day = dayPlan(date);
+  const items = readItems(date);
+  if (!day || day.rest) return { rest: true, done: 0, total: 0, title: day ? day.title : 'Rest', focus: day ? day.focus : '' };
+  const done = day.exercises.filter(ex => items[ex.id] && items[ex.id].done).length;
+  return { rest: false, done, total: day.exercises.length, title: day.title, focus: day.focus };
+}
+function dotState(date) {
+  const p = dayProgress(date);
+  const logged = !!state.completions[date];
+  if (!p.rest && p.total && p.done === p.total) return 'done';
+  if (logged && p.done === 0) return 'done';
+  if (!p.rest && p.done > 0) return 'partial';
+  if (logged) return 'done';
+  if (p.rest) return 'rest';
+  return 'open';
+}
+function weekStats(monday) {
+  let done = 0;
+  for (let i = 0; i < 7; i++) if (dotState(addIso(monday, i)) === 'done') done++;
+  return { done, planned: state.plan.days.filter(d => !d.rest).length };
+}
+function setsReps(ex) {
+  const reps = /sec|step|each|min/.test(ex.reps) ? ex.reps : ex.reps + ' reps';
+  return ex.sets + ' sets · ' + reps;
+}
+function scheduleSentence(plan) {
+  return plan.days.filter(d => !d.rest).map(d => WEEKDAYS[d.weekday].slice(0, 3) + ' ' + d.title).join(' · ');
+}
+function pct(n, d) { if (!d) return 0; return Math.max(0, Math.min(100, Math.round((n / d) * 100))); }
+function findEx(id) {
+  for (const day of state.plan.days) {
+    const ex = day.exercises.find(e => e.id === id);
+    if (ex) return { day, ex };
+  }
+  return null;
+}
+function syncCompletion(date) {
+  const p = dayProgress(date);
+  if (!p.rest && p.total > 0 && p.done === p.total) {
+    const day = dayPlan(date);
+    state.completions[date] = { title: day.title, focus: day.focus };
+  } else delete state.completions[date];
+}
+function planIsStale() {
+  return !!(state.plan && state.profile && (state.plan.goal !== state.profile.goal || Number(state.plan.daysCount) !== Number(state.profile.days)));
+}
+function helloPhrase(name) {
+  const h = new Date().getHours();
+  const part = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+  return part + ', ' + name;
+}
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('on'), 2200);
+}
+function openSheet(html) {
+  document.getElementById('sheetCard').innerHTML = html;
+  document.getElementById('sheet').hidden = false;
+  document.body.classList.add('sheet-open');
+}
+function closeSheet() {
+  document.getElementById('sheet').hidden = true;
+  document.getElementById('sheetCard').innerHTML = '';
+  document.body.classList.remove('sheet-open');
+}
+function confirmSheet(title, body, act, label) {
+  openSheet(`<div class="grab"></div><h3>${esc(title)}</h3><p>${esc(body)}</p><button type="button" class="btn" data-act="${act}">${esc(label)}</button><button type="button" class="btn ghost" data-act="close-sheet">Cancel</button>`);
+}
+function paintChrome(screen) {
+  const hello = document.getElementById('hello');
+  const sub = document.getElementById('subhead');
+  if (screen === 'setup') {
+    hello.textContent = 'Make your plan';
+    sub.textContent = 'It stays on this phone. Nothing is sent anywhere.';
+    return;
+  }
+  if (screen === 'today') {
+    hello.textContent = helloPhrase(state.profile.name);
+    sub.textContent = fullDate(todayIso());
+  } else if (screen === 'gym') {
+    hello.textContent = 'Gym';
+    sub.textContent = monthDay(ui.weekStart) + ' – ' + monthDay(addIso(ui.weekStart, 6));
+  } else if (screen === 'food') {
+    hello.textContent = 'Food';
+    sub.textContent = 'Meals, water, and groceries';
+  } else {
+    hello.textContent = 'Settings';
+    sub.textContent = 'Change any of this later';
+  }
+}
+function paintNav(screen) {
+  document.querySelectorAll('#nav button').forEach(btn => {
+    const on = btn.dataset.screen === screen;
+    btn.classList.toggle('on', on);
+    if (on) btn.setAttribute('aria-current', 'page');
+    else btn.removeAttribute('aria-current');
+  });
+}
+function render(opts = {}) {
+  const screen = state.profile ? ui.screen : 'setup';
+  document.body.classList.toggle('is-setup', screen === 'setup');
+  document.getElementById('nav').hidden = screen === 'setup';
+  paintChrome(screen);
+  paintNav(screen);
+  const main = document.getElementById('main');
+  main.dataset.screen = screen;
+  if (screen === 'setup') {
+    if (!opts.fresh && document.getElementById('setupForm')) return;
+    main.innerHTML = htmlSetup();
+    return;
+  }
+  const y = opts.keep ? window.scrollY : 0;
+  const views = { today: htmlToday, gym: htmlGym, food: htmlFood, settings: htmlSettings };
+  main.innerHTML = views[screen]();
+  if (opts.keep) window.scrollTo(0, y);
+  else window.scrollTo(0, 0);
+}
+function go(screen) {
+  closeSheet();
+  ui.screen = screen;
+  render();
+}
+function htmlSetup() {
+  const goals = [['tone', '🌸', 'Tone up', 'Feel stronger'], ['glutes', '🍑', 'Glutes & legs', 'More lower body'], ['muscle', '💪', 'Gain muscle', 'Lift and build'], ['fat', '✨', 'Lose fat', 'Keep your muscle'], ['general', '🌿', 'General fitness', 'A balanced week', true]];
+  const foods = [['vegetarian', '🥗', 'Vegetarian'], ['meat', '🍗', 'Eats meat'], ['eggs', '🥚', 'Eggs OK']];
+  return `<form id="setupForm">
+    <label class="field" for="fitName">Your name</label>
+    <input id="fitName" name="name" maxlength="40" autocomplete="name" placeholder="What should we call you?">
+    <p class="field">Your goal</p>
+    <div class="picks">${goals.map(([id, emo, label, blurb, wide]) => `<button type="button" class="pick${wide ? ' wide' : ''}" data-act="pick-goal" data-value="${id}" aria-pressed="false"><span class="emo" aria-hidden="true">${emo}</span><span><b>${label}</b><small>${blurb}</small></span></button>`).join('')}</div>
+    <p class="field">Days you can train</p>
+    <div class="days">${[2, 3, 4, 5].map(n => `<button type="button" class="daypick" data-act="pick-days" data-value="${n}" aria-pressed="false">${n}<span>days</span></button>`).join('')}</div>
+    <p class="field">Food style</p>
+    <div class="foodpicks">${foods.map(([id, emo, label]) => `<button type="button" class="pick" data-act="pick-food" data-value="${id}" aria-pressed="false"><span class="emo" aria-hidden="true">${emo}</span><b>${label}</b></button>`).join('')}</div>
+    <div class="split2">
+      <div><label class="field" for="fitWeight">Weight (lb)</label><input id="fitWeight" inputmode="decimal" placeholder="Optional"></div>
+      <div><label class="field" for="fitProtein">Protein goal (g)</label><input id="fitProtein" inputmode="numeric" value="60"></div>
+    </div>
+    <p class="hint">About 0.7 g per pound. If you skip weight, the goal starts at 60 g. You can change it anytime.</p>
+    <p class="err" id="formError"></p>
+    <button class="btn" type="submit">Build my plan</button>
+  </form>
+  <button type="button" class="btn ghost" data-act="import-backup">Import a backup</button>`;
+}
+function htmlToday() {
+  const date = todayIso();
+  const p = dayProgress(date);
+  const day = dayPlan(date);
+  const protein = proteinTotal(date);
+  const goal = state.profile.proteinGoal;
+  const water = waterFor(date);
+  const wgoal = state.profile.waterGoal;
+  const hero = p.rest
+    ? `<p class="kicker">Today’s workout</p><h2>Rest day</h2><p>${esc(day.note)}</p><button type="button" class="btn" data-act="start-workout">See the week</button>`
+    : `<p class="kicker">Today’s workout</p><h2>${esc(p.title)}</h2><p>${esc(p.focus)}</p><div class="bar"><i style="width:${pct(p.done, p.total)}%"></i></div><p class="hint" style="color:#fff">${p.done} of ${p.total} moves</p><button type="button" class="btn" data-act="start-workout">${p.done ? 'Continue workout' : 'Start workout'}</button>`;
+  return `<section class="hero">${hero}</section>
+    <p class="pill">${esc(GOAL_LABEL[state.profile.goal])} · ${state.profile.days} days a week</p>
+    <div class="stats">
+      <button type="button" class="stat" data-act="go" data-screen="food"><span>Protein</span><strong>${protein}<small> g</small></strong><em class="meta">of ${goal} g</em><div class="bar${protein >= goal ? ' met' : ''}"><i style="width:${pct(protein, goal)}%"></i></div></button>
+      <div class="stat"><span>Water</span><strong>${water}<small> / ${wgoal}</small></strong><em class="meta">glasses</em><div class="step"><button type="button" data-act="water" data-delta="-1" aria-label="Remove a glass">−</button><button type="button" data-act="water" data-delta="1" aria-label="Add a glass">+</button></div></div>
+    </div>
+    <div class="quick">
+      <button type="button" data-act="start-workout">Gym</button>
+      <button type="button" data-act="open-add-food">Log food</button>
+      <button type="button" data-act="water" data-delta="1">Add water</button>
+    </div>`;
+}
+function weekStrip(monday, selected) {
+  const today = todayIso();
+  return `<div class="week" data-week-start="monday">${[0, 1, 2, 3, 4, 5, 6].map(i => {
+    const date = addIso(monday, i);
+    const st = dotState(date);
+    const progress = dayProgress(date);
+    const mark = st === 'done' ? '✓' : st === 'partial' ? String(progress.done) : st === 'rest' ? 'rest' : '';
+    return `<button type="button" class="dbtn${date === selected ? ' on' : ''}${date === today ? ' today' : ''}${st === 'done' ? ' done' : ''}" data-act="pick-day" data-date="${date}" aria-pressed="${date === selected}"><span>${WEEKSHORT[i]}</span><b>${parseISO(date).getDate()}</b><small>${mark}</small></button>`;
+  }).join('')}</div>`;
+}
+function htmlGym() {
+  const day = dayPlan(ui.selected);
+  const p = dayProgress(ui.selected);
+  const stats = weekStats(ui.weekStart);
+  const stale = planIsStale() ? `<div class="banner">You changed your goal or days. Rebuild the week in Settings when you want a new exercise list.</div>` : '';
+  const body = day.rest
+    ? `<div class="card restcard"><p class="emo" aria-hidden="true">🌙</p><h2>Rest</h2><p>${esc(day.note)}</p><button type="button" class="btn" data-act="make-workout">Add a workout here</button></div>`
+    : `<div class="card"><p class="kicker">${esc(WEEKDAYS[wd(ui.selected)])}</p><h2>${esc(day.title)}</h2><p class="meta">${esc(day.focus)}</p><p class="hint">${esc(day.note)}</p><p class="hint" id="dayProgress">${p.done} of ${p.total} moves</p></div>
+      ${day.exercises.map(exerciseCard).join('')}
+      <button type="button" class="btn" data-act="add-ex">Add a move</button>
+      <button type="button" class="btn ghost" data-act="ask-rest">Make this a rest day</button>`;
+  const weeks = [];
+  const start = thisMonday();
+  for (let i = 0; i < 4; i++) {
+    const monday = addIso(start, -7 * i);
+    const row = weekStats(monday);
+    const range = monthDay(monday) + ' – ' + monthDay(addIso(monday, 6));
+    const label = i === 0 ? 'This week' : range;
+    const sub = i === 0 ? range : row.planned + ' planned';
+    weeks.push(`<button type="button" class="hist" data-act="open-week" data-start="${monday}"><span>${label}<small class="meta" style="display:block">${sub}</small></span><b>${row.done} finished</b></button>`);
+  }
+  const jump = ui.weekStart === thisMonday() ? '' : `<button type="button" class="textbtn" data-act="week-this">Back to this week</button>`;
+  return `${stale}
+    <div class="daterow">
+      <button type="button" class="iconbtn" data-act="week-shift" data-delta="-7" aria-label="Previous week">‹</button>
+      <div class="mid"><b>${ui.weekStart === thisMonday() ? 'This week' : 'Week'}</b><span>${monthDay(ui.weekStart)} – ${monthDay(addIso(ui.weekStart, 6))}</span></div>
+      <button type="button" class="iconbtn" data-act="week-shift" data-delta="7" aria-label="Next week">›</button>
+    </div>
+    <p class="caption">Monday to Sunday · ${stats.done} workouts finished · ${stats.planned} planned</p>
+    ${weekStrip(ui.weekStart, ui.selected)}
+    <p class="hint">${esc(scheduleSentence(state.plan))}</p>
+    <p style="margin:8px 0 0">${jump}</p>
+    ${body}
+    <div class="sectionhead"><h2>Weekly history</h2></div>
+    ${weeks.join('')}
+    <p class="hint">A day counts when every move is ticked. Edits change that weekday every week. Logged weight stays on the date you entered it.</p>`;
+}
+function exerciseCard(ex) {
+  const saved = readItems(ui.selected)[ex.id];
+  const item = isObj(saved) ? saved : { done: false, weight: '', reps: '' };
+  return `<article class="ex" data-id="${esc(ex.id)}">
+    <button type="button" class="tick" data-act="tick" aria-pressed="${item.done ? 'true' : 'false'}" aria-label="Mark ${esc(ex.name)} done">${item.done ? '✓' : ''}</button>
+    <div class="exbody">
+      <strong>${esc(ex.name)}</strong>
+      <div class="meta">${esc(setsReps(ex))}</div>
+      ${ex.cue ? `<p class="cue">${esc(ex.cue)}</p>` : ''}
+      <div class="loads">
+        <label><span>Weight (lb)</span><input data-act="weight" inputmode="decimal" autocomplete="off" value="${esc(item.weight)}" placeholder="0"></label>
+        <label><span>Reps</span><input data-act="reps-done" inputmode="text" autocomplete="off" value="${esc(item.reps)}" placeholder="logged"></label>
+      </div>
+      <div class="extools">
+        <button type="button" data-act="edit-ex">Edit</button>
+        <button type="button" data-act="swap-ex">Swap</button>
+      </div>
+    </div>
+  </article>`;
+}
+function htmlFood() {
+  const date = ui.foodDate;
+  const protein = proteinTotal(date);
+  const goal = state.profile.proteinGoal;
+  const water = waterFor(date);
+  const rows = foodRows(date);
+  const list = rows.length ? rows.map(row => `<div class="logrow"><div class="grow"><b>${esc(row.name)}</b><small class="meta">${row.protein} g · <span class="badge">${row.kind === 'snack' ? 'Snack' : 'Meal'}</span></small></div><button type="button" class="x" data-act="del-food" data-id="${esc(row.id)}" aria-label="Remove ${esc(row.name)}">×</button></div>`).join('') : `<div class="empty">Nothing logged yet. Tap a go-to meal, or add your own.</div>`;
+  const chips = state.meals.length ? `<div class="chips">${state.meals.map(m => `<button type="button" class="chip" data-act="add-goto" data-id="${esc(m.id)}">${esc(m.name)}<small>${m.protein} g</small></button>`).join('')}</div>` : `<div class="empty">No saved meals yet.</div>`;
+  const groc = state.grocery.map(g => `<div class="check${g.done ? ' done' : ''}"><label><input type="checkbox" data-act="groc" data-id="${esc(g.id)}" ${g.done ? 'checked' : ''}><span>${esc(g.text)}</span></label><button type="button" class="x" data-act="groc-del" data-id="${esc(g.id)}" aria-label="Delete ${esc(g.text)}">×</button></div>`).join('');
+  const jump = date === todayIso() ? '' : `<button type="button" class="textbtn" data-act="food-today">Back to today</button>`;
+  return `<div class="daterow">
+      <button type="button" class="iconbtn" data-act="food-shift" data-delta="-1" aria-label="Previous day">‹</button>
+      <div class="mid"><b>${esc(dayTitle(date))}</b><span>${esc(shortDate(date))}</span></div>
+      <button type="button" class="iconbtn" data-act="food-shift" data-delta="1" aria-label="Next day">›</button>
+    </div>
+    <p style="margin:6px 0 0;text-align:center">${jump}</p>
+    <section class="card"><p class="kicker">Protein</p><p class="big">${protein} <small>/ ${goal} g</small></p><div class="bar${protein >= goal ? ' met' : ''}"><i style="width:${pct(protein, goal)}%"></i></div></section>
+    <section class="card" style="display:flex;align-items:center;justify-content:space-between;gap:10px"><div><p class="kicker">Water</p><p class="big">${water} <small>/ ${state.profile.waterGoal}</small></p></div><div class="step"><button type="button" data-act="water" data-delta="-1" aria-label="Remove a glass">−</button><button type="button" data-act="water" data-delta="1" aria-label="Add a glass">+</button></div></section>
+    <div class="sectionhead"><h2>${dayTitle(date) === 'Today' ? 'Today’s log' : esc(dayTitle(date)) + '’s log'}</h2><button type="button" class="textbtn" data-act="open-add-food">Add</button></div>
+    ${list}
+    <div class="sectionhead"><h2>My go-to meals</h2><button type="button" class="textbtn" data-act="edit-meals">Edit</button></div>
+    <p class="hint">Tap one to add it to this day.</p>
+    ${chips}
+    <div class="sectionhead"><h2>Grocery & meal prep</h2><button type="button" class="textbtn" data-act="groc-clear">Clear checks</button></div>
+    ${groc || '<div class="empty">Your list is empty.</div>'}
+    <form id="grocForm" class="inline"><input id="grocNew" maxlength="80" placeholder="Add an item"><button class="btn" type="submit">Add</button></form>
+    <p style="margin-top:8px"><button type="button" class="textbtn" data-act="add-groc-ideas">Add grocery ideas</button></p>`;
+}
+function htmlSettings() {
+  const p = state.profile;
+  const goalOpts = Object.entries(GOAL_LABEL).map(([id, label]) => `<option value="${id}"${p.goal === id ? ' selected' : ''}>${label}</option>`).join('');
+  const foodOpts = Object.entries(FOOD_LABEL).map(([id, label]) => `<option value="${id}"${p.foodStyle === id ? ' selected' : ''}>${label}</option>`).join('');
+  const dayOpts = [2, 3, 4, 5].map(n => `<option value="${n}"${Number(p.days) === n ? ' selected' : ''}>${n} days</option>`).join('');
+  const stale = planIsStale() ? `<div class="banner">Saved goal or days don’t match the current week yet. Rebuild when you want new workouts.</div>` : '';
+  return `${stale}
+    <form id="settingsForm">
+      <label class="field" for="setName">Name</label>
+      <input id="setName" maxlength="40" value="${esc(p.name)}">
+      <label class="field" for="setGoal">Goal</label>
+      <select id="setGoal">${goalOpts}</select>
+      <label class="field" for="setDays">Training days each week</label>
+      <select id="setDays">${dayOpts}</select>
+      <label class="field" for="setFood">Food style</label>
+      <select id="setFood">${foodOpts}</select>
+      <div class="split2">
+        <div><label class="field" for="setWeight">Weight (lb)</label><input id="setWeight" inputmode="decimal" value="${p.weightLb == null ? '' : esc(p.weightLb)}" placeholder="Optional"></div>
+        <div><label class="field" for="setProtein">Protein goal (g)</label><input id="setProtein" inputmode="numeric" value="${esc(p.proteinGoal)}"></div>
+      </div>
+      <p class="hint">Suggested from the weight box: <span id="suggestNow">${suggestedProtein(p.weightLb)}</span> g. About 0.7 g per pound, or 60 g with no weight.</p>
+      <button type="button" class="btn soft" data-act="use-suggest">Use suggested protein</button>
+      <label class="field" for="setWater">Water goal (glasses)</label>
+      <input id="setWater" inputmode="numeric" value="${esc(p.waterGoal)}">
+      <p class="err" id="setError"></p>
+      <button class="btn" type="submit">Save settings</button>
+    </form>
+    <button type="button" class="btn ghost" data-act="ask-rebuild">Rebuild week</button>
+    <button type="button" class="btn ghost" data-act="export-backup">Export backup</button>
+    <button type="button" class="btn ghost" data-act="import-backup">Import backup</button>
+    <button type="button" class="btn danger" data-act="ask-reset">Reset everything</button>
+    <p class="hint">Export a backup before you clear Safari. On iPhone, tap Share, then Add to Home Screen.</p>`;
+}
+function addFoodHtml() {
+  return `<div class="grab"></div><h3>Log food</h3>
+    <form id="addFoodForm">
+      <label class="field" for="foodName">Name</label>
+      <input id="foodName" maxlength="60" placeholder="Lunch, snack, coffee…">
+      <label class="field" for="foodPro">Protein (g)</label>
+      <input id="foodPro" inputmode="numeric" placeholder="0" value="">
+      <div class="seg" id="kindSeg"><button type="button" class="on" data-act="kind" data-kind="meal">Meal</button><button type="button" data-act="kind" data-kind="snack">Snack</button></div>
+      <label class="checkline"><input id="saveGoto" type="checkbox">Save to my go-to meals</label>
+      <button class="btn" type="submit">Add to ${esc(dayTitle(ui.foodDate).toLowerCase())}</button>
+    </form>
+    <button type="button" class="btn ghost" data-act="close-sheet">Cancel</button>`;
+}
+function editHtml(ex) {
+  return `<div class="grab"></div><h3>Edit move</h3>
+    <form id="editForm" data-id="${esc(ex.id)}">
+      <label class="field" for="eName">Name</label><input id="eName" maxlength="80" value="${esc(ex.name)}">
+      <div class="split2"><div><label class="field" for="eSets">Sets</label><input id="eSets" inputmode="numeric" value="${esc(ex.sets)}"></div><div><label class="field" for="eReps">Reps</label><input id="eReps" maxlength="24" value="${esc(ex.reps)}"></div></div>
+      <label class="field" for="eCue">Note</label><input id="eCue" maxlength="140" value="${esc(ex.cue)}">
+      <button class="btn" type="submit">Save move</button>
+    </form>
+    <button type="button" class="btn ghost" data-act="delete-ex" data-id="${esc(ex.id)}">Remove this move</button>
+    <button type="button" class="btn ghost" data-act="close-sheet">Cancel</button>`;
+}
+function swapHtml(ex) {
+  const order = [ex.pattern, ...Object.keys(PATTERN_LABEL).filter(p => p !== ex.pattern)];
+  let html = `<div class="grab"></div><h3>Swap move</h3><p class="hint">This replaces ${esc(ex.name)} every ${esc(WEEKDAYS[wd(ui.selected)])}.</p>`;
+  order.forEach(pattern => {
+    const moves = Object.keys(MOVES).map(move).filter(m => m.pattern === pattern && m.name !== ex.name);
+    if (!moves.length) return;
+    html += `<h4>${esc(PATTERN_LABEL[pattern] || 'More')}</h4>`;
+    moves.forEach(m => {
+      html += `<button type="button" class="choice" data-act="do-swap" data-id="${esc(ex.id)}" data-move="${esc(m.id)}"><b>${esc(m.name)}</b><small>${esc(setsReps(tune(m, state.profile.goal)))}</small></button>`;
+    });
+  });
+  html += `<button type="button" class="btn ghost" data-act="close-sheet">Cancel</button>`;
+  return html;
+}
+function addSheetHtml() {
+  let html = `<div class="grab"></div><form id="customMove"><h3>Add a move</h3>
+    <label class="field" for="cName">Name</label><input id="cName" maxlength="80" placeholder="Your move">
+    <div class="split2"><div><label class="field" for="cSets">Sets</label><input id="cSets" inputmode="numeric" value="3"></div><div><label class="field" for="cReps">Reps</label><input id="cReps" maxlength="24" value="10"></div></div>
+    <button class="btn" type="submit">Add custom move</button></form><h4>Or pick one</h4>`;
+  Object.keys(PATTERN_LABEL).forEach(pattern => {
+    const moves = Object.keys(MOVES).map(move).filter(m => m.pattern === pattern);
+    html += `<h4>${esc(PATTERN_LABEL[pattern])}</h4>`;
+    moves.forEach(m => { html += `<button type="button" class="choice" data-act="do-add" data-move="${esc(m.id)}"><b>${esc(m.name)}</b><small>${esc(setsReps(tune(m, state.profile.goal)))}</small></button>`; });
+  });
+  html += `<button type="button" class="btn ghost" data-act="close-sheet">Cancel</button>`;
+  return html;
+}
+function mealRowHtml(m) {
+  return `<div class="meal-row" data-id="${esc(m.id || '')}"><input class="m-name" maxlength="60" value="${esc(m.name)}" placeholder="Meal"><input class="m-pro" inputmode="numeric" value="${esc(m.protein)}" aria-label="Protein grams"><button type="button" class="x" data-act="drop-row" aria-label="Remove meal">×</button></div>`;
+}
+function mealsSheet() {
+  const rows = state.meals.map(mealRowHtml).join('');
+  return `<div class="grab"></div><h3>My go-to meals</h3><div id="mealRows">${rows}</div>
+    <button type="button" class="btn soft" data-act="add-meal-row">Add another</button>
+    <button type="button" class="btn ghost" data-act="add-meal-ideas">Add ideas for ${esc(FOOD_LABEL[state.profile.foodStyle])}</button>
+    <button type="button" class="btn" data-act="save-meals">Save meals</button>
+    <button type="button" class="btn ghost" data-act="close-sheet">Cancel</button>`;
+}
+function readProfileFrom(prefix) {
+  const name = document.getElementById(prefix + 'Name').value.trim().slice(0, 40);
+  const goal = prefix === 'set' ? document.getElementById('setGoal').value : draft.goal;
+  const days = prefix === 'set' ? Number(document.getElementById('setDays').value) : draft.days;
+  const foodStyle = prefix === 'set' ? document.getElementById('setFood').value : draft.food;
+  const weightRaw = document.getElementById(prefix === 'set' ? 'setWeight' : 'fitWeight').value;
+  const proteinRaw = document.getElementById(prefix === 'set' ? 'setProtein' : 'fitProtein').value;
+  const waterRaw = prefix === 'set' ? document.getElementById('setWater').value : 8;
+  return { name, goal, days, foodStyle, weightRaw, proteinRaw, waterRaw };
+}
+function profileFromFields(fields, proteinEdited) {
+  if (!fields.name) return { error: 'Add your name.' };
+  if (!GOAL_LABEL[fields.goal] || ![2, 3, 4, 5].includes(Number(fields.days)) || !FOOD_LABEL[fields.foodStyle]) return { error: 'Pick a goal, how many days, and a food style.' };
+  const weightText = String(fields.weightRaw ?? '').trim();
+  let weightLb = null;
+  if (weightText) {
+    weightLb = parseWeight(weightText);
+    if (weightLb == null || weightLb < 50 || weightLb > 500) return { error: 'Enter weight in pounds, between 50 and 500, or leave it blank.' };
+  }
+  let proteinGoal = suggestedProtein(weightLb);
+  if (proteinEdited || String(fields.proteinRaw).trim() !== '') {
+    const typed = String(fields.proteinRaw).trim();
+    if (proteinEdited || (typed && Number(typed) !== proteinGoal)) {
+      const p = Math.round(Number(typed));
+      if (!Number.isFinite(p) || p < 20 || p > 300) return { error: 'Protein goal should be between 20 and 300 grams.' };
+      proteinGoal = p;
+    }
+  }
+  const waterText = String(fields.waterRaw ?? '').trim();
+  let waterGoal = 8;
+  if (waterText) {
+    waterGoal = Math.round(Number(waterText));
+    if (!Number.isFinite(waterGoal) || waterGoal < 1 || waterGoal > 30) return { error: 'Water goal should be between 1 and 30 glasses.' };
+  }
+  return { profile: { name: fields.name, goal: fields.goal, days: Number(fields.days), foodStyle: fields.foodStyle, weightLb, proteinGoal, waterGoal } };
+}
+function buildFromSetup() {
+  const err = document.getElementById('formError');
+  const fields = readProfileFrom('fit');
+  const missing = [];
+  if (!fields.name) missing.push('your name');
+  if (!fields.goal) missing.push('a goal');
+  if (!fields.days) missing.push('how many days');
+  if (!fields.foodStyle) missing.push('a food style');
+  if (missing.length) { err.textContent = 'Add ' + missing.join(', ') + '.'; return; }
+  const built = profileFromFields(fields, draft.proteinEdited);
+  if (built.error) { err.textContent = built.error; return; }
+  state.profile = built.profile;
+  state.plan = buildPlan(state.profile);
+  state.meals = starterMeals(state.profile.foodStyle);
+  state.grocery = starterGrocery(state.profile.foodStyle);
+  state.sessions = {};
+  state.completions = {};
+  state.food = {};
+  state.water = {};
+  save();
+  ui.screen = 'today';
+  ui.selected = todayIso();
+  ui.weekStart = thisMonday();
+  ui.foodDate = ui.selected;
+  draft.proteinEdited = false;
+  render({ fresh: true });
+  toast('Your plan is ready');
+}
+function saveSettings() {
+  const err = document.getElementById('setError');
+  const fields = readProfileFrom('set');
+  const built = profileFromFields(fields, true);
+  if (built.error) { if (err) err.textContent = built.error; return false; }
+  state.profile = built.profile;
+  save();
+  if (err) err.textContent = '';
+  return true;
+}
+function activateDay(date) {
+  const day = dayPlan(date);
+  if (day.rest) {
+    day.rest = false;
+    day.title = 'Workout';
+    day.focus = 'Your picks';
+    day.note = paceNote(state.profile.goal);
+  }
+  return day;
+}
+function pushMove(date, exercise) {
+  const day = activateDay(date);
+  if (day.exercises.length >= 12) { toast('That’s a full day already'); return false; }
+  day.exercises.push(exercise);
+  syncCompletion(date);
+  save();
+  return true;
+}
+function collectMeals() {
+  return [...document.querySelectorAll('.meal-row')].map(row => {
+    const name = row.querySelector('.m-name').value.trim().slice(0, 60);
+    if (!name) return null;
+    return { id: row.dataset.id || uid('meal'), name, protein: clampInt(row.querySelector('.m-pro').value, 0, 200, 0) };
+  }).filter(Boolean);
+}
+function exportBackup() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'glow-fit-backup.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+  toast('Backup downloaded');
+}
+function resetDraft() { draft.goal = ''; draft.days = 0; draft.food = ''; draft.proteinEdited = false; }
+
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-act]');
+  if (!el) return;
+  const act = el.dataset.act;
+  if (act === 'close-sheet') { closeSheet(); return; }
+  if (act === 'pick-goal' || act === 'pick-days' || act === 'pick-food') {
+    const group = act === 'pick-goal' ? 'goal' : act === 'pick-days' ? 'days' : 'food';
+    const value = act === 'pick-days' ? Number(el.dataset.value) : el.dataset.value;
+    draft[group] = value;
+    document.querySelectorAll(`[data-act="${act}"]`).forEach(btn => {
+      const on = btn === el;
+      btn.classList.toggle('on', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    return;
+  }
+  if (act === 'go') { go(el.dataset.screen); return; }
+  if (act === 'start-workout') {
+    ui.selected = todayIso();
+    ui.weekStart = thisMonday();
+    go('gym');
+    return;
+  }
+  if (act === 'open-add-food') {
+    ui.screen = 'food';
+    closeSheet();
+    render();
+    openSheet(addFoodHtml());
+    return;
+  }
+  if (act === 'water') {
+    const date = ui.screen === 'food' ? ui.foodDate : todayIso();
+    const next = Math.max(0, Math.min(40, waterFor(date) + Number(el.dataset.delta || 0)));
+    state.water[date] = next;
+    save();
+    render({ keep: true });
+    return;
+  }
+  if (act === 'week-shift') {
+    const weekday = wd(ui.selected);
+    ui.weekStart = addIso(ui.weekStart, Number(el.dataset.delta));
+    ui.selected = addIso(ui.weekStart, weekday);
+    render();
+    return;
+  }
+  if (act === 'week-this') { ui.weekStart = thisMonday(); ui.selected = todayIso(); render(); return; }
+  if (act === 'pick-day') { ui.selected = el.dataset.date; render({ keep: true }); return; }
+  if (act === 'open-week') { ui.weekStart = el.dataset.start; ui.selected = el.dataset.start; render(); return; }
+  if (act === 'food-shift') { ui.foodDate = addIso(ui.foodDate, Number(el.dataset.delta)); render(); return; }
+  if (act === 'food-today') { ui.foodDate = todayIso(); render(); return; }
+  if (act === 'tick') {
+    const id = el.closest('.ex').dataset.id;
+    const before = dotState(ui.selected) === 'done';
+    const item = ensureItem(ui.selected, id);
+    item.done = !item.done;
+    syncCompletion(ui.selected);
+    save();
+    render({ keep: true });
+    if (!before && dotState(ui.selected) === 'done') toast('Workout done. Nice work.');
+    return;
+  }
+  if (act === 'edit-ex') {
+    const found = findEx(el.closest('.ex').dataset.id);
+    if (found) openSheet(editHtml(found.ex));
+    return;
+  }
+  if (act === 'swap-ex') {
+    const found = findEx(el.closest('.ex').dataset.id);
+    if (found) openSheet(swapHtml(found.ex));
+    return;
+  }
+  if (act === 'add-ex') { openSheet(addSheetHtml()); return; }
+  if (act === 'do-add') {
+    if (pushMove(ui.selected, exerciseFromMove(el.dataset.move, state.profile.goal))) {
+      closeSheet();
+      render({ keep: true });
+      toast('Move added');
+    }
+    return;
+  }
+  if (act === 'do-swap') {
+    const found = findEx(el.dataset.id);
+    if (!found) return;
+    const made = exerciseFromMove(el.dataset.move, state.profile.goal, found.ex.id);
+    Object.assign(found.ex, made);
+    save();
+    closeSheet();
+    render({ keep: true });
+    toast('Swapped');
+    return;
+  }
+  if (act === 'delete-ex') {
+    const found = findEx(el.dataset.id);
+    if (!found) return;
+    found.day.exercises = found.day.exercises.filter(ex => ex.id !== found.ex.id);
+    if (!found.day.exercises.length) {
+      found.day.rest = true;
+      found.day.title = 'Rest';
+      found.day.focus = 'Recover';
+      found.day.note = 'Walk, stretch, or take it easy. You can still add a workout here.';
+    }
+    syncCompletion(ui.selected);
+    save();
+    closeSheet();
+    render({ keep: true });
+    return;
+  }
+  if (act === 'ask-rest') {
+    confirmSheet('Make this a rest day?', 'Moves on this weekday will be cleared every week.', 'make-rest', 'Make it a rest day');
+    return;
+  }
+  if (act === 'make-rest') {
+    const day = dayPlan(ui.selected);
+    day.rest = true;
+    day.title = 'Rest';
+    day.focus = 'Recover';
+    day.note = 'Walk, stretch, or take it easy. You can still add a workout here.';
+    day.exercises = [];
+    syncCompletion(ui.selected);
+    save();
+    closeSheet();
+    render({ keep: true });
+    return;
+  }
+  if (act === 'make-workout') {
+    const seeds = state.profile.goal === 'glutes'
+      ? ['hip-thrust', 'goblet-squat', 'walking-lunge', 'glute-bridge']
+      : ['goblet-squat', 'db-row', 'push-up', 'plank'];
+    const day = activateDay(ui.selected);
+    day.exercises = seeds.map(id => exerciseFromMove(id, state.profile.goal));
+    day.title = state.profile.goal === 'glutes' ? 'Glutes' : 'Full body';
+    day.focus = 'Your picks';
+    syncCompletion(ui.selected);
+    save();
+    render({ keep: true });
+    return;
+  }
+  if (act === 'kind') {
+    el.parentElement.querySelectorAll('button').forEach(btn => btn.classList.toggle('on', btn === el));
+    return;
+  }
+  if (act === 'add-goto') {
+    const meal = state.meals.find(m => m.id === el.dataset.id);
+    if (!meal) return;
+    if (!Array.isArray(state.food[ui.foodDate])) state.food[ui.foodDate] = [];
+    state.food[ui.foodDate].unshift({ id: uid('food'), name: meal.name, protein: meal.protein, kind: 'meal' });
+    save();
+    render({ keep: true });
+    toast('Added ' + meal.name);
+    return;
+  }
+  if (act === 'del-food') {
+    state.food[ui.foodDate] = foodRows(ui.foodDate).filter(row => row.id !== el.dataset.id);
+    save();
+    render({ keep: true });
+    return;
+  }
+  if (act === 'groc-del') {
+    state.grocery = state.grocery.filter(g => g.id !== el.dataset.id);
+    save();
+    render({ keep: true });
+    return;
+  }
+  if (act === 'groc-clear') {
+    state.grocery.forEach(g => { g.done = false; });
+    save();
+    render({ keep: true });
+    return;
+  }
+  if (act === 'add-groc-ideas') {
+    const have = new Set(state.grocery.map(g => g.text.toLowerCase()));
+    starterGrocery(state.profile.foodStyle).forEach(item => {
+      if (!have.has(item.text.toLowerCase())) state.grocery.push(item);
+    });
+    save();
+    render({ keep: true });
+    toast('Ideas added');
+    return;
+  }
+  if (act === 'edit-meals') { openSheet(mealsSheet()); return; }
+  if (act === 'drop-row') { const row = el.closest('.meal-row'); if (row) row.remove(); return; }
+  if (act === 'add-meal-row') {
+    document.getElementById('mealRows').insertAdjacentHTML('beforeend', mealRowHtml({ id: '', name: '', protein: '' }));
+    return;
+  }
+  if (act === 'add-meal-ideas') {
+    const current = collectMeals();
+    const have = new Set(current.map(m => m.name.toLowerCase()));
+    starterMeals(state.profile.foodStyle).forEach(m => { if (!have.has(m.name.toLowerCase())) current.push(m); });
+    state.meals = current;
+    save();
+    openSheet(mealsSheet());
+    return;
+  }
+  if (act === 'save-meals') {
+    state.meals = collectMeals();
+    save();
+    closeSheet();
+    render({ keep: true });
+    toast('Meals saved');
+    return;
+  }
+  if (act === 'use-suggest') {
+    const w = parseWeight(document.getElementById('setWeight').value);
+    const n = suggestedProtein(w && w >= 50 && w <= 500 ? w : null);
+    document.getElementById('setProtein').value = n;
+    const live = document.getElementById('suggestNow');
+    if (live) live.textContent = n;
+    return;
+  }
+  if (act === 'ask-rebuild') {
+    if (!saveSettings()) return;
+    confirmSheet('Rebuild this week?', 'Finished workouts stay in history. The exercise list is replaced, so ticks on the new list start over.', 'rebuild', 'Rebuild week');
+    return;
+  }
+  if (act === 'rebuild') {
+    state.plan = buildPlan(state.profile);
+    save();
+    closeSheet();
+    toast('New week built');
+    render();
+    return;
+  }
+  if (act === 'export-backup') { exportBackup(); return; }
+  if (act === 'import-backup') { document.getElementById('importFile').click(); return; }
+  if (act === 'confirm-import' && pendingImport) {
+    state = pendingImport;
+    pendingImport = null;
+    save();
+    closeSheet();
+    ui.screen = 'today';
+    ui.selected = todayIso();
+    ui.weekStart = thisMonday();
+    ui.foodDate = ui.selected;
+    render({ fresh: true });
+    toast('Backup imported');
+    return;
+  }
+  if (act === 'ask-reset') {
+    confirmSheet('Start over?', 'This erases the plan, logs, meals, and grocery list saved on this phone.', 'reset-all', 'Erase everything');
+    return;
+  }
+  if (act === 'reset-all') {
+    clearStore();
+    state = blank();
+    pendingImport = null;
+    resetDraft();
+    closeSheet();
+    ui.screen = 'today';
+    render({ fresh: true });
+    toast('Started fresh');
+  }
+});
+document.addEventListener('input', (e) => {
+  if (e.target.id === 'fitWeight' && !draft.proteinEdited) {
+    const protein = document.getElementById('fitProtein');
+    const w = parseWeight(e.target.value);
+    if (protein) protein.value = suggestedProtein(w);
+  }
+  if (e.target.id === 'fitProtein') draft.proteinEdited = true;
+  if (e.target.id === 'setWeight') {
+    const live = document.getElementById('suggestNow');
+    const w = parseWeight(e.target.value);
+    if (live) live.textContent = suggestedProtein(w && w >= 50 && w <= 500 ? w : (w == null ? null : state.profile.weightLb));
+  }
+  const field = e.target.dataset.act;
+  if (field === 'weight' || field === 'reps-done') {
+    const id = e.target.closest('.ex').dataset.id;
+    const item = ensureItem(ui.selected, id);
+    if (field === 'weight') item.weight = e.target.value.slice(0, 8);
+    else item.reps = e.target.value.slice(0, 16);
+    save();
+  }
+});
+document.addEventListener('change', (e) => {
+  if (e.target.dataset.act === 'groc') {
+    const item = state.grocery.find(g => g.id === e.target.dataset.id);
+    if (!item) return;
+    item.done = e.target.checked;
+    e.target.closest('.check').classList.toggle('done', item.done);
+    save();
+  }
+});
+document.addEventListener('submit', (e) => {
+  if (e.target.id === 'setupForm') { e.preventDefault(); buildFromSetup(); return; }
+  if (e.target.id === 'settingsForm') {
+    e.preventDefault();
+    if (saveSettings()) { render({ keep: true }); toast('Saved'); }
+    return;
+  }
+  if (e.target.id === 'grocForm') {
+    e.preventDefault();
+    const input = document.getElementById('grocNew');
+    const text = input.value.trim().slice(0, 80);
+    if (!text) return;
+    state.grocery.push({ id: uid('groc'), text, done: false });
+    save();
+    render({ keep: true });
+    return;
+  }
+  if (e.target.id === 'addFoodForm') {
+    e.preventDefault();
+    const name = document.getElementById('foodName').value.trim().slice(0, 60);
+    if (!name) { toast('Name the meal first'); return; }
+    const protein = clampInt(document.getElementById('foodPro').value, 0, 200, 0);
+    const kindBtn = document.querySelector('#kindSeg button.on');
+    const kind = kindBtn && kindBtn.dataset.kind === 'snack' ? 'snack' : 'meal';
+    if (!Array.isArray(state.food[ui.foodDate])) state.food[ui.foodDate] = [];
+    state.food[ui.foodDate].unshift({ id: uid('food'), name, protein, kind });
+    if (document.getElementById('saveGoto').checked) {
+      state.meals.push({ id: uid('meal'), name, protein });
+    }
+    save();
+    closeSheet();
+    render({ keep: true });
+    toast('Logged');
+    return;
+  }
+  if (e.target.id === 'editForm') {
+    e.preventDefault();
+    const found = findEx(e.target.dataset.id);
+    if (!found) return;
+    const name = document.getElementById('eName').value.trim().slice(0, 80);
+    if (!name) { toast('Add a name'); return; }
+    found.ex.name = name;
+    found.ex.sets = clampInt(document.getElementById('eSets').value, 1, 10, 3);
+    found.ex.reps = document.getElementById('eReps').value.trim().slice(0, 24) || '10';
+    found.ex.cue = document.getElementById('eCue').value.trim().slice(0, 140);
+    save();
+    closeSheet();
+    render({ keep: true });
+    toast('Move saved');
+    return;
+  }
+  if (e.target.id === 'customMove') {
+    e.preventDefault();
+    const name = document.getElementById('cName').value.trim().slice(0, 80);
+    if (!name) { toast('Name the move'); return; }
+    const exercise = {
+      id: uid('ex'), name,
+      sets: clampInt(document.getElementById('cSets').value, 1, 10, 3),
+      reps: document.getElementById('cReps').value.trim().slice(0, 24) || '10',
+      cue: '', pattern: 'custom'
+    };
+    if (pushMove(ui.selected, exercise)) { closeSheet(); render({ keep: true }); toast('Move added'); }
+  }
+});
+document.getElementById('importFile').addEventListener('change', async (e) => {
+  const file = e.target.files && e.target.files[0];
+  e.target.value = '';
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    const next = normalize(data);
+    if (!next.profile || data.app !== 'glow-fit') { toast('That file is not a Glow Fit backup'); return; }
+    pendingImport = next;
+    confirmSheet('Replace your plan?', 'This replaces everything saved on this phone with the backup.', 'confirm-import', 'Import backup');
+  } catch (err) {
+    toast('That file is not a Glow Fit backup');
+  }
+});
+
+checkLibrary();
+state = load();
+ui.selected = todayIso();
+ui.weekStart = thisMonday();
+ui.foodDate = todayIso();
+render({ fresh: true });
+</script>
+</body>
+</html>
